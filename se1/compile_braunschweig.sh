@@ -16,7 +16,7 @@ GREEN='\033[0;32m'
 NOCOLOR='\033[0m'
 
 university=tubs
-semester=2025w
+semester=2026w
 lecture_short_name=se1
 
 template_path="../se1/template/"

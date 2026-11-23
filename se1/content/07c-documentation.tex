@@ -51,11 +51,11 @@
 		\begin{example}{Example}
 			\setlength\tabcolsep{1mm}
 			\begin{tabularx}{\textwidth}{rX}
-				Function & Exchange of IDs\\
-				Description & Two devices send their IDs to each other.\\
-				Precondition & Devices have been within a distance of 2m for at least 15 minutes.\\
-				Postcondition & IDs are stored in the local database.\\
-				Rationale & Contact tracing requires to temporarily identify the device of contacts.
+				Function      & Exchange of IDs                                                          \\
+				Description   & Two devices send their IDs to each other.                                \\
+				Precondition  & Devices have been within a distance of 2m for at least 15 minutes.       \\
+				Postcondition & IDs are stored in the local database.                                    \\
+				Rationale     & Contact tracing requires to temporarily identify the device of contacts.
 			\end{tabularx}
 		\end{example}
 		\nextcolumn
@@ -94,12 +94,99 @@
 		\nextcolumn
 		%\posthandout{\pic[width=\linewidth,trim=0 50 25 40,clip]{blackboard/blackboard_use_case1_23_24}}
 		%\posthandout{\pic[page=44,width=\linewidth,trim={.5\width} {.1\height} {.02\width} {.2\height},clip]{se09-requirements-print}}
-		\posthandout{\picWhite[page=50,width=\linewidth,trim=225 20 15 40,clip]{printedslides/2021wt/requirements}}
+		\begin{tikzpicture}[
+			usecase/.style={ellipse, draw, minimum width=2.8cm, minimum height=0.85cm,
+					align=center},
+			relation/.style={dashed, -{Latex}},
+			every node/.style={font=\small}
+			]
+
+			% Use cases
+			\node[usecase] (book)   at (2.5,4.4) {Book seat};
+
+			% System boundary
+			\draw[thick] (-1,1) rectangle (5,8);
+			\node[anchor=north east] at (4.8, 7.8)  {Subject};
+			% Associations
+			\draw (-1.55,4.4) -- node[midway,above] {association} (book.west);
+
+			% Customer actor
+			\draw (-2,4.95) circle (0.18);
+			\draw (-2,4.77) -- (-2,4.05);
+			\draw (-2,4.58) -- (-2.35,4.3);
+			\draw (-2,4.58) -- (-1.65,4.3);
+			\draw (-2,4.05) -- (-2.3,3.55);
+			\draw (-2,4.05) -- (-1.7,3.55);
+			\node[below] at (-2,3.45) {Actor};
+		\end{tikzpicture}
 	\end{fancycolumns}
 \end{frame}
 
-\begin{frame}{Example}
-	\posthandout{\centering\picWhite[page=51,width=.9\linewidth,trim=25 20 25 0,clip]{printedslides/2021wt/requirements}}
+\begin{frame}{Example Use Case Diagram}
+	\begin{tikzpicture}[
+		usecase/.style={ellipse, draw, minimum width=2.8cm, minimum height=0.85cm,
+				align=center},
+		relation/.style={dashed, -{Latex}},
+		every node/.style={font=\small}
+		]
+
+		% Use cases
+		\node[usecase] (book)   at (3.0,7.2) {Book seat};
+		\node[usecase] (check)  at (7.2,7.2) {Check seat};
+		\node[usecase] (select) at (2,4.9) {Select food};
+		\node[usecase] (leave)  at (5,4.9) {Leave Mensa};
+		\node[usecase] (verify) at (8,5.5) {Verify Authority};
+		\node[usecase] (enter)  at (3.8,2.5) {Enter Mensa};
+		\node[usecase] (cancel) at (5,1.5) {Cancel booking};
+
+		% System boundary
+		\draw[thick] (0,1) rectangle (10,8);
+		\node[anchor=north east] at (9.8,7.9) {Book-4-Mensa};
+
+		% Include and extend relationships
+		\draw[relation] (book.south east) -- node[above, sloped] {$\ll$include$\gg$}
+		(verify.north west);
+		\draw[relation] (enter.east) -- node[above, sloped] {$\ll$include$\gg$}
+		(verify.south west);
+		\draw[relation] (cancel.north east) -- node[above, sloped] {$\ll$include$\gg$}
+		(verify.south);
+		\draw[relation] (select.south) -- node[left] {$\ll$extend$\gg$}
+		(enter.north west);
+		\draw[relation] (leave.south) -- node[below, sloped] {$\ll$extend$\gg$}
+		(enter.north);
+		% Associations
+		\draw (-1.55,4.4) -- (book.west);
+		\draw (-1.55,4.4) -- (enter.west);
+		\draw (-1.55,4.4) -- (cancel.west);
+		\draw (11.55,6.1) -- (check.east);
+		\draw (11.55,2.5) -- (enter.east);
+
+		% Customer actor
+		\draw (-2,4.95) circle (0.18);
+		\draw (-2,4.77) -- (-2,4.05);
+		\draw (-2,4.58) -- (-2.35,4.3);
+		\draw (-2,4.58) -- (-1.65,4.3);
+		\draw (-2,4.05) -- (-2.3,3.55);
+		\draw (-2,4.05) -- (-1.7,3.55);
+		\node[below] at (-2,3.45) {Customer};
+
+		% Right-hand actors
+		\draw (12,6.55) circle (0.18);
+		\draw (12,6.37) -- (12,5.65);
+		\draw (12,6.18) -- (11.65,5.9);
+		\draw (12,6.18) -- (12.35,5.9);
+		\draw (12,5.65) -- (11.7,5.15);
+		\draw (12,5.65) -- (12.3,5.15);
+		\node[below] at (11.8,5.05) {Attendant};
+
+		\draw (12,2.95) circle (0.18);
+		\draw (12,2.77) -- (12,2.05);
+		\draw (12,2.58) -- (11.65,2.3);
+		\draw (12,2.58) -- (12.35,2.3);
+		\draw (12,2.05) -- (11.7,1.55);
+		\draw (12,2.05) -- (12.3,1.55);
+		\node[below] at (11.8,1.45) {Doorman};
+	\end{tikzpicture}
 \end{frame}
 
 \subsection{Include and Extend Relationships}
@@ -107,20 +194,47 @@
 	\begin{fancycolumns}[animation=none]
 		\begin{definition}{Include Relationship}
 			\textbf{Motivation}: make common parts of multiple use cases explicit%\\[1mm]
-			
+
 			\textbf{Relationship}: a \emph{base use case} may define an include relationship to an \emph{included use case}%\\[1mm]
-			
+
 			\textbf{Meaning}: included use case is always executed when the base use case is
 		\end{definition}
 		\begin{definition}{Extend Relationship}
 			\textbf{Motivation}: make explicit that some use cases only happen under certain circumstances%\\[1mm]
-			
+
 			\textbf{Relationship}: an \emph{extend use case} may define an extend relationship to a \emph{base use case}%\\[1mm]
-			
+
 			\textbf{Meaning}: when the base use case is executed, the extend use case may or may not be executed
 		\end{definition}
 		\nextcolumn
-		\posthandout{\picWhite[page=53,width=\linewidth,trim=225 20 15 50,clip]{printedslides/2021wt/requirements}}
+		\begin{tikzpicture}[
+			usecase/.style={ellipse, draw, inner sep =0.1pt, minimum width=2cm, minimum height=0.85cm,
+					align=center},
+			relation/.style={dashed, -{Latex}},
+			every node/.style={font=\small}
+			]
+
+			% Use cases
+			\node[usecase] (basicincl)   at (0,0) {Use Case A};
+			\node[usecase] (include)  at (4.5,0) {Always executed when A is};
+			\node[usecase] (basicext) at (0,-3) {Use Case B};
+			\node[usecase] (extends)  at (4.5,-3) {Can be executed when B is};
+
+			\node[usecase] (exbasicincl)   at (0,-1) {Withdraw cash};
+			\node[usecase] (exinclude)  at (4.5,-1) {Authenticate customer};
+			\node[usecase] (exbasicext) at (0,-4) {Withdraw cash};
+			\node[usecase] (exextends)  at (4.5,-4) {Print receipt};
+
+			% Include and extend relationships
+			\draw[relation] (basicincl) -- node[above, sloped] {$\ll$include$\gg$}
+			(include);
+			\draw[relation] (basicext) -- node[above, sloped] {$\ll$extends$\gg$}
+			(extends);
+			\draw[relation] (exbasicincl) -- node[above, sloped] {$\ll$include$\gg$}
+			(exinclude);
+			\draw[relation] (exbasicext) -- node[above, sloped] {$\ll$extends$\gg$}
+			(exextends);
+		\end{tikzpicture}
 		%\posthandout{\pic[page=46,width=\linewidth,trim={.5\width} {.2\height} {.02\width} {.2\height},clip]{se09-requirements-print}}
 	\end{fancycolumns}
 \end{frame}

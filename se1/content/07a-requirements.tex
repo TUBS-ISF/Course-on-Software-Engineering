@@ -89,6 +89,105 @@
 	\centering
 	\slideMindmapNonFunctionalRequirements
 \end{frame}
+\begin{frame}{Non-Functional Requirements: Types}
+    \scriptsize
+    \begin{fancycolumns}[columns=3,t]
+		\textbf{Product Requirements}
+		\begin{definition}{Efficiency}
+			What are resource limits?
+
+			\noindent \textbf{Performance}
+			... regarding response/task time
+
+			\noindent \textbf{Space}
+			... regarding storage or memory
+		\end{definition}
+		\begin{definition}{Usability}
+			How easy should certain task be to learn and use?
+		\end{definition}
+		\begin{definition}{Dependability}
+			When and by what degree is reliable functioning warranted?
+		\end{definition}
+		\begin{definition}{Security}
+			Which parts of the system require protection unauthorized access and by what degree?
+		\end{definition}
+        \nextcolumn
+		\textbf{Organizational Requirements}
+		\begin{definition}{Environmental}
+			In which conditions (e.g., available hardware) must the system operate?
+		\end{definition}
+		\begin{definition}{Development}
+			What are rules regarding tools, methods, or standards the development team must comply with?
+		\end{definition}
+		\begin{definition}{Operational}
+			What are rules for installing, running, maintaining, or supporting the system?
+		\end{definition}
+        \nextcolumn
+		\textbf{External Requirements}
+		\begin{definition}{Legislative}
+			What requirements are imposed by laws?
+
+			\noindent \textbf{Safety/Security}
+			... regarding protection of people, property, or data?
+
+			\noindent \textbf{Accounting}
+			... regarding financial records, reporting, or audits?
+		\end{definition}
+		\begin{definition}{Ethical}
+			What needs to be considered for fair and responsible conduct?
+		\end{definition}
+		\begin{definition}{Regulatory}
+			What requirements are imposed by regulators or official standards?
+		\end{definition}
+    \end{fancycolumns}
+\end{frame}
+
+\begin{frame}{Non-Functional Requirements: Example (Library Software)}
+    \scriptsize
+    \begin{fancycolumns}[columns=3,t]
+		\textbf{Product Requirements}
+		\begin{example}{Performance}
+			A catalogue search returns results within two seconds.
+		\end{example}
+		\begin{example}{Space}
+			The catalogue uses at most 1 MB per book entry.
+		\end{example}
+		\begin{example}{Usability}
+			A first-time visitor can place a book on hold without assistance.
+		\end{example}
+		\begin{example}{Dependability}
+			The catalogue is available during library opening hours.
+		\end{example}
+		\begin{example}{Security}
+			Only authorized staff can view patrons' private account details.
+		\end{example}
+        \nextcolumn
+		\textbf{Organizational Requirements}
+		\begin{example}{Environmental}
+			The system runs on the library's existing computers.
+		\end{example}
+		\begin{example}{Development}
+			The team uses the organization's approved code-review process.
+		\end{example}
+		\begin{example}{Operational}
+			Staff can back up the catalogue each night using the supplied procedure.
+        \end{example}
+        \nextcolumn
+		\textbf{External Requirements}
+		\begin{example}{Safety/Security}
+			Required safeguards protect patrons' personal information.
+		\end{example}
+		\begin{example}{Accounting}
+			Fee-payment records can be reconciled with the library's accounts.
+		\end{example}
+		\begin{example}{Ethical}
+			Recommendations do not unfairly exclude materials by particular authors or communities.
+		\end{example}
+		\begin{example}{Regulatory}
+			The public-facing system meets applicable accessibility standards.
+        \end{example}
+    \end{fancycolumns}
+\end{frame}
 
 \subsection{Structure of a Requirements Document}
 \begin{frame}{\insertsubsection}

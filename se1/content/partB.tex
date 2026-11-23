@@ -1,6 +1,6 @@
 % TODO L05 PROJECT MANAGEMENT
 
-\ifuniversity{tubs}{\date{November 18, 2025}}
+\ifuniversity{tubs}{\date{November 17, 2026}}
 
 \author{Thomas Thüm}
 \lecture{Project Management}{management}
@@ -24,7 +24,6 @@
 	\item Project management: goals, influences, activities, risk, people, planning, pricing
 	\item Project scheduling with \emph{Gantt charts}
 	\item Manageable units with \emph{user stories}
-	\item Effort/cost estimation with \emph{planning poker}
 	\item Tracking progress with \emph{burndown charts}
 	\item Cost estimation is an iterative process
 	\item Next: How to create realistic project plans?
@@ -44,15 +43,16 @@
 \section{Process Models}
 \input{content/05b-processmodels}
 \lessonslearned{
-	\item Software development process: motivation and goal
+	\item Software development process models: motivation and goal
 	\item Waterfall model: phases, results, example domains, advantages and disadvantages
 	\item V-model
+	\item Spiral model
 	\item Testing stages: unit testing, integration testing, system testing, acceptance testing
 }{
 	\item \sommerville\mychapter{23} Project Planning
 	\item \ludewiglichter\mychapter{8.3.2} \deutsch{Projektphasen}
 }{
-	Does it make sense to have an iterative \& informal process model?
+	Does it make sense to have a sequential \& informal process model?
 }
 
 \section{Agile Development}
@@ -78,92 +78,368 @@
 
 \input{template/footer}
 
-% TODO L06 DEVELOPMENT PROCESS
-
-\ifuniversity{tubs}{\date{November 25, 2025}}
+\ifuniversity{tubs}{\date{November 24, 2026}}
 
 \author{Thomas Thüm}
-\lecture{Development Process}{process}
+\lecture{Requirements}{requirements}
 
-\begin{frame}{The Process of Food Delivery}
-	\begin{fancycolumns}
-		\pic[width=\linewidth]{process/food-delivery}
+\begin{frame}{November 28, 2025: Airbus A320 Failure}
+	\begin{fancycolumns}[widths={40}]
+			\pic[width=\linewidth]{failures/airbus-a320}
+			\begin{note}{}
+				\begin{itemize}
+					\item flight control software of 6,000 Airbus A320 affected
+					\item quick fix: install old version of the software
+				\end{itemize}
+			\end{note}
 		\nextcolumn
-		\begin{example}{Phases of Food Delivery}
-			eat, deliver, order, pay, choose, wait?
-		\end{example}
+			\picDark[width=\linewidth]{failures/airbus-solar-radiation}
 	\end{fancycolumns}
 \end{frame}
 
-\begin{frame}{\insertsubtitle{} \deutsch{Vorgehensmodelle}}
-	%	\alt<2->{%
-	\hprojectcartoon{04}{how the programmer implemented it\\~\\\textbf{implementation}} % se02 implementation
-	\hprojectcartoon{05}{what the beta testers received\\~\\\textbf{testing}} % se03 testing
-	\hprojectcartoon{18}{how patches were applied\\~\\\textbf{maintenance}} % se04 maintenance
-	\hprojectcartoon{09}{how the customer was billed\\~\\\textbf{project management}} % se05 project management
-	%	}{%
-	%		\hprojectcartoon{18}{how patches were applied\\~\\\textbf{maintance}} % se04 maintenance
-	%		\hprojectcartoon{09}{how the customer was billed\\~\\\textbf{project management}} % se05 project management
-	%		\hprojectcartoon{05}{what the beta testers received\\~\\\textbf{testing}} % se03 testing
-	%		\hprojectcartoon{04}{how the programmer implemented it\\~\\\textbf{implementation}} % se02 implementation
-	%	}%
+\begin{frame}<3>{Recap: Reasons for Positive Test Cases} % copied from 03c-blackboxtesting
+	\begin{fancycolumns}
+		\begin{note}{Reasons for Positive Test Cases}
+			\begin{itemize}
+				\item actual fault
+				\uncover<2->{\item wrong test case (input and expected results do not match)}
+				\uncover<3->{\item interaction with other programs/libraries
+					\item fault in the compiler
+					\item fault in the operating system / device drivers
+					\item fault in the hardware or hardware defect
+					\item not enough memory
+					\item does not halt (cf.\ undecidability of the halting problem)
+					\item \emph{bitflip due to cosmic ray}
+					\item \ldots}
+			\end{itemize}
+		\end{note}
+	\end{fancycolumns}
 \end{frame}
 
-\section{Development Processes: The~Waterfall~Model}
-\input{content/06a-waterfall}
-\lessonslearned{
-	\item Software development process: motivation and goal
-	\item Waterfall model: phases, results, example domains, advantages and disadvantages
-	\item Next: How is software developed for German government?
-}{
-	\item[] \sommerville\mychapter{2} Software Processes
-}{
-	Quiz in Stud.IP
-	\lectureqr{06}
-}
+\begin{frame}{\insertsubtitle}
+	\hprojectcartoon{01}{how the customer explained it}
+	\hprojectcartoon{02}{how the project leader understood it}
+	\alt<3->{%
+		\projectcartoon{03}{how the analyst designed it}
+		\projectcartoon{04}{how the programmer implemented it}
+	}{%
+		\hprojectcartoon{03}{how the analyst designed it}
+		\hprojectcartoon{04}{how the programmer implemented it}
+	}%
+	\uncover<2->{\hprojectcartoon{13}{what the customer really needed}}
+\end{frame}
 
-\section{V-Model for Extensive Testing}
-\input{content/06b-vmodel}
+\section{Introduction to Requirements}
+\input{content/07a-requirements}
 \lessonslearned{
-
-	\item Next: What is the most frequently used process model?
+	\item What kind of requirements exist and why?
+	\item User and System Requirements Document \deutsch{Lasten- und Pflichtenheft}
+	\item Next: Where do requirements come from?
 }{
-	\item \ludewiglichter\mychapter{10.3} \deutsch{Das V-Modell}
-	\item \sommerville\mychapter{2.2.3} Software Validation
-	\item \sommerville\mychapter{8.1} Development Testing
+	\item \sommerville\mychapter{2.2.1}\mypages{54--55}
+	\item \sommerville\mychapter{4.1}\mypages{101--111}
+	\item \sommerville\mychapter{4.4.4}\mypages{126--128}
 }{
 	\begin{enumerate}
-		\item<+-> Form groups of 2-3 students
-		\item<+-> 2 minutes of silence: Choose one of the four testing stages and think of an example of a fault that can be detected in that testing stage.
-		\item<+-> 5--10 minutes of group discussions: Discuss those faults and whether they could and should have been found in the other stages.
+		\item Form groups of 2--3 students
+		\item On your own: write down 1--2 own examples for a requirement
+		\item Group work: classify each others requirements in groups of 2--3 students
+		\item Try to find an example for each of the four categories: functional, non-functional (product, organizational, and external)
+	\end{enumerate}
+	Hint: Keep written requirements for a later interaction
+}
+
+\section{Elicitation of Requirements}
+\input{content/07b-elicitation}
+\lessonslearned{
+	\item Desired properties for requirements
+	\item Requirements engineering process?
+	\item Techniques for requirements elicitation
+	\item Next: How to document requirements graphically?
+}{
+	\item \sommerville\mychapter{4.2--4.3}\mypages{111--119}
+	\item \sommerville\mychapter{4.5}\mypages{129f}
+}{
+	\begin{enumerate}% TODO animation of practical tasks does not work. remove animations everywhere?
+		\item Form groups of 2--3 students
+		\item On your own: reconsider your written examples and write down improved versions
+		\item Group work: let your colleagues guess what property you aimed to improve
+	\end{enumerate}
+	Hint: Recap on desired properties: complete, consistent, clear, easy to understand, unambiguous, correct, verifiable, prioritized, changeable, traceable
+}
+
+\section{Documentation of Requirements}
+\input{content/07c-documentation}
+\lessonslearned{
+	\item Natural language and structured specification of requirements
+	\item Graphical specification with use case diagrams \deutsch{Anwendungsfalldiagramme}
+	\item Next: How to model the system behavior in more detail?
+}{
+	\item \sommerville\mychapter{4.4}\mypages{120--126}
+	\item \sommerville\mychapter{5.2.1}\mypages{144--146}
+	\item \umlspec\mychapter{18}
+}{
+	Quiz in Stud.IP
+	\lectureqr{07}
+}
+
+\input{template/footer}
+
+% TODO L08 SYSTEM MODELING
+
+\ifuniversity{tubs}{\date{December 9, 2025}}
+
+\author{Thomas Thüm}
+\lecture{System Modeling}{modeling}
+
+% TODO blackboard on graphical notation: use case vs system vs activity vs state
+
+\begin{frame}{\insertsubtitle}
+	\hprojectcartoon{01}{how the customer explained it}
+	\hprojectcartoon{02}{how the project leader understood it}
+	\alt<3->{%
+		\projectcartoon{03}{how the analyst designed it}
+		\projectcartoon{04}{how the programmer implemented it}
+	}{%
+		\hprojectcartoon{03}{how the analyst designed it}
+		\hprojectcartoon{04}{how the programmer implemented it}
+	}%
+	\uncover<2->{\hprojectcartoon{13}{what the customer really needed}}
+\end{frame}
+
+\section{Introduction to Modeling}
+\input{content/08a-modeling}
+\lessonslearned{
+	\item System modeling
+	\item Models as abstractions
+	\item UML and its visual languages
+	\item Next: How to model activities of a system?
+}{
+	\item[] \umluserguide\mychapter{1} --- great introduction to modeling
+}{
+	\begin{enumerate}
+		\item Form groups of 2--3 students
+		\item In isolation: Practice abstraction by sketching this lecture hall in \href{https://webuhr.de/timer-auf-1-minute/}{1 minute} (not more!).
+		\item Groupwork: Show the sketch to your group and discuss what details are not shown in your visualizations. (5 min)
 	\end{enumerate}
 }
 
-\section{Scrum for Agile Development}
-\input{content/06c-scrum}
+\section{Modeling Behavior with Activity Diagrams}
+\input{content/08b-activitydiagrams}
 \lessonslearned{
-	\item Motivation for agile development
-	\item Agile Manifesto (four values, twelve principles)
-	\item Scrum: roles, terms, discussion
-	\item Next: Are we developing the right product?
+	\item UML activity diagrams
+	\item Branching and merging
+	\item Forking and joining
+	\item Swimlanes
+	\item Next: How to model states of a system?
 }{
-	\item[] \sommerville\mychapter{3} Agile Software Development
+	\item[] \umluserguide\mychapter{20}
+	% less suited introduction: \sommerville, Chapter 5.1 (p.\ 141--144)
 }{
-	
+	\begin{enumerate}
+		\item Form groups of 2--3 students
+		\item Draw a activity diagram for an instant messenger by yourself.
+		\item It should contain at least one branch or fork. You are free to use swimlanes.
+		\item Exchange your diagrams within your group and look for mistakes.
+	\end{enumerate}
+}
 
-	~
-
-	\only<3|handout:0>{\pic[width=\linewidth,trim={0\width} {.1111\height} {0\width} {0\height},clip]{legoscrum/legoscrum2025-06-25result}}% translate from 4:3 into 3:2 format
-	\only<4|handout:0>{\pic[width=\linewidth]{legoscrum/legoscrum2025-06-25table}}%
-	\only<5->{\pic[width=\linewidth,trim={0\width} {0\height} {.2\width} {.2\height},clip]{legoscrum/legoscrum2025-06-25meeting}}%
+\section{Modeling Behavior with State Machines}
+\input{content/08c-statemachines}
+\lessonslearned{
+	\item UML state machine diagrams
+	\item Hierarchical state machines
+	\item Next: How to structure a system into subsystems?
+}{
+	\item[] \umluserguide\mychapter{22} 
+	% less suited introduction: \sommerville, Chapter 5.4.2 (p.\ 156--158)
+}{
+	Quiz in Stud.IP
+	\lectureqr{08}
 }
 
 %\faq{
-%	\item
-%}{
-%	\item
-%}{
-%	\item
+	%	\item
+	%}{
+	%	\item
+	%}{
+	%	\item
+	%}
+
+\input{template/footer}
+
+% TODO L09 SOFTWARE ARCHITECTURE
+
+\ifuniversity{tubs}{\date{December 16, 2025}}
+
+\author{Thomas Thüm}
+\lecture{Software Architecture}{architecture}
+
+\begin{frame}{\insertsubtitle}
+	\alt<2->{%
+		\projectcartoon{01}{how the customer explained it}
+		\projectcartoon{02}{how the project leader understood it}
+	}{%
+		\hprojectcartoon{01}{how the customer explained it}
+		\hprojectcartoon{02}{how the project leader understood it}
+	}%
+	\hprojectcartoon{03}{how the analyst designed it}
+	\alt<2->{%
+		\projectcartoon{04}{how the programmer implemented it}
+		\projectcartoon{13}{what the customer really needed}
+	}{%
+		\hprojectcartoon{04}{how the programmer implemented it}
+		\hprojectcartoon{13}{what the customer really needed}
+	}%
+\end{frame}
+
+\section{Introduction to Software Architecture}
+\input{content/09a-architecture}
+\lessonslearned{
+	\item Software architecture: decomposition into subsystems
+	\item Goals: communication, reuse, critical requirements
+	\item Views: physical, logical, process, development
+	\item Next: How to model the components of a system?
+}{
+	\item[] \sommerville\mychapter{6.0--6.2}\mypages{167--175}
+}{
+	\begin{enumerate}
+		\item[] Invest five minutes trying to understand the Signal messenger by inspecting the \href{https://github.com/signalapp/Signal-Android}{source code of the Android client}
+		%\item Answer questionnaire
+	\end{enumerate}
+	\lectureqr{09}
+}
+%\only<3->{
+%  \item[A] Ich habe ein gutes Verständnis wie die App funktioniert.
+%  \item[B] Ich habe ein grobes Verständnis wie die App aufgebaut ist.
+%  \item[C] Ich habe einen kleinen Teil der App verstanden.
+%  \item[D] Ich habe genug verstanden, um morgen an der App zu entwickeln.
+%  \item[E] Ich habe nichts wesentliches verstanden und möchte die 5 Minuten Lebenszeit zurück.
 %}
+
+\section{Modeling Structure with Component Diagrams}
+\input{content/09b-componentdiagrams}
+\lessonslearned{
+	\item UML component diagrams
+	\item Decompose of large systems with nesting
+	\item Next: What architectures have been successful?
+}{
+	\item[] \umluserguide\mychapter{15} 
+	% less suited: \sommerville, Chapter 5.4.2 (p.\ 156--158)
+}{
+	\begin{enumerate}
+		\item Form groups of 2--3 students
+		\item Design the architecture of a messenger with a component diagram with \emph{exactly one} mistake.
+		\item Exchange diagrams with each other, and try to identify and mark the mistake.
+	\end{enumerate}
+}
+
+\section{Common Architectural Patterns}
+\input{content/09c-architecturalpatterns}
+\lessonslearned{
+	\item[] Common architectural patterns: layered architecture, client-server, 3-tier, peer-to-peer, pipe-and-filter
+	\item Next: How to model behavior within components?
+}{
+	\item \sommerville\mychapter{6.3}\mypages{175--184}
+}{
+	Questions?
+%	Quiz in Stud.IP
+%	\lectureqr{09}
+}
+
+%\faq{
+	%	\item
+	%}{
+	%	\item
+	%}{
+	%	\item
+	%}
+
+\input{template/footer}
+
+% TODO L10 SOFTWARE DESIGN
+
+\ifuniversity{tubs}{\date{January 6, 2026}}
+
+\author{Thomas Thüm}
+\lecture{Software Design}{design}
+
+\begin{frame}{\insertsubtitle}
+	\alt<2->{%
+		\projectcartoon{01}{how the customer explained it}
+		\projectcartoon{02}{how the project leader understood it}
+	}{%
+		\hprojectcartoon{01}{how the customer explained it}
+		\hprojectcartoon{02}{how the project leader understood it}
+	}%
+	\hprojectcartoon{03}{how the analyst designed it}
+	\hprojectcartoon{04}{how the programmer implemented it}
+	\alt<2->{%
+		\projectcartoon{13}{what the customer really needed}
+	}{%
+		\hprojectcartoon{13}{what the customer really needed}
+	}%
+\end{frame}
+
+\begin{frame}{Tired of Swings? What about Bikes?}
+	\xkcd{1673}{width=\linewidth}
+\end{frame}
+
+\section{Modeling Interactions with Sequence Diagrams}
+\input{content/10a-sequencediagrams}
+\lessonslearned{
+	\item Software design
+	\item Connection to requirements and architecture
+	\item UML sequence diagrams
+	\item Notation and semantics of roles, lifelines, (stacked) activity, (a)synchronous message, return
+	\item Next: How to model structure within components?
+}{
+	\item \sommerville\mychapter{7.0--7.1} % TODO identify which of the pages are relevant to this part 196--209
+	\item \umlrefman\mychapter{9}
+	\item \umluserguide\mychapter{19}
+}{
+	Quiz in Stud.IP % identify syntactically wrong sequence diagrams
+	\lectureqr{10}
+}
+
+\section{Modeling Structure with Class Diagrams}
+\input{content/10b-classdiagrams}
+\lessonslearned{
+	\item UML class diagrams
+	\item Notation and semantics of association, role, multiplicity, (static) attribute, (static/abstract) operation, visibility modifiers, aggregation, composition, generalization, abstract class, interface, realization
+	\item Next: How can we discuss software designs without diagrams?
+}{
+	\item[] \umluserguide\mychapter{4, 5, 9, 10} 
+}{
+	\begin{enumerate}
+		\item<+-> Form groups of 2--3 students
+		\item In isolation: Sketch a class diagram with 3--5 classes for a software of your choice. However, add exactly three errors violating the rules of class diagrams. \deutsch{Fehlersuchbild}
+		\item Group work: Exchange your diagrams with each other. Find and mark the errors with another color.
+	\end{enumerate}
+}
+
+\section{Common Design Patterns}
+\input{content/10c-designpatterns}
+\lessonslearned{
+	\item Design patterns are solution ideas to reoccuring design problems
+	\item Creational patterns: Singleton
+	\item Structural patterns: Object adapter
+	\item Behavioral patterns: Observer
+	\item Next: How to avoid implementing the same requirements again?
+}{
+	\item \gof\mychapter{3--5}
+}{
+	Questions?
+%	Later: Quiz in Stud.IP
+%	\lectureqr{11}
+}
+
+%\faq{
+	%	\item
+	%}{
+	%	\item
+	%}{
+	%	\item
+	%}
 
 \input{template/footer}
