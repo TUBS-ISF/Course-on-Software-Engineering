@@ -1,39 +1,5 @@
-\begin{frame}
-	\begin{fancycolumns}[height=8.5cm]
-		\pic[width=\linewidth,trim=0 20 0 0,clip]{people/louis-srygley}
-		\vspace{-7mm}
-		
-		\begin{note}{Louis Srygley \mysource{\href{https://twitter.com/codewisdom/status/956225177439866882}{twitter.com}}}
-			\mycite{Without requirements or design, programming is the art of adding bugs to an empty text file.}
-		\end{note}
-		\nextcolumn
-		\pic[width=\linewidth,trim=0 75 0 75,clip]{people/alistair-cockburn}
-		\vspace{-7mm}
-		
-		\begin{note}{Alistair Cockburn \mysource{\href{https://twitter.com/CompSciFact/status/934100633539567618}{twitter.com}}}
-			\mycite{If it's your decision, it's design; if not, it's a requirement.}
-		\end{note}
-	\end{fancycolumns}
-\end{frame}
-
-\subsection{Recap: Process Models}
-\begin{frame}[10]{\insertsubsection}
-	\begin{fancycolumns}[widths={45}]
-		\diagramWaterfallModel
-		\nextcolumn
-		\diagramVModel
-	\end{fancycolumns}
-\end{frame}
-
-\xkcdframe{1741} % design decisions
-
-\subsection{Recap: 14 Types of UML Diagrams}
-\begin{frame}{\insertsubsection\ \mytitlesource{\umlspec}}
-	\centering\only<1|handout:0>{\slideMindmapUMLdiagrams{blue}{blue}{blue}{blue}{}{}{}{}{}}%
-	\only<2->{\slideMindmapUMLdiagrams{blue}{blue}{blue}{blue}{}{red}{}{}{}}%
-\end{frame}
-
 \subsection{Sequence Diagrams}
+
 \begin{frame}{\insertsubsection{} \deutschertitel{Sequenzdiagramme}}
 	\begin{fancycolumns}[animation=none]
 		\begin{definition}{{Sequence Diagram \mysource{\umlrefman}}}
@@ -45,13 +11,54 @@
 		% \mycite{You can show the nesting of a focus of control (caused by recursion, a call to a self-operation, or by a callback from another object) by stacking another focus of control slightly to the right of its parent (and can do so to an arbitrary depth).} \umluserguide
 		% deliberately ignored: specific objects underlined, structured control, 
 		\nextcolumn
-		\posthandout{\picWhite[page=23,width=\linewidth,trim=225 20 20 40,clip]{printedslides/2021wt/design}}
-		%\posthandout{\pic[width=\linewidth,trim=20 180 30 160,clip]{blackboard/blackboard_sequence_23_24}}
+		\posthandout{%
+			\centering
+			\resizebox{\linewidth}{!}{%
+				\begin{tikzpicture}
+					\node[uml participant] (caller) at (0,0) {caller};
+					\node[uml participant] (callee) at (2.8,0) {callee};
+					\node[uml participant] (receiver) at (5.6,0) {receiver};
+					\draw[uml lifeline] (caller.south) -- (0,-3.7);
+					\draw[uml lifeline] (callee.south) -- (2.8,-3.7);
+					\draw[uml lifeline] (receiver.south) -- (5.6,-3.7);
+					\node[uml activation, minimum height=29mm] at (0,-1.8) {};
+					\node[uml activation, minimum height=19mm] at (2.8,-1.85) {};
+					\node[uml activation, minimum height=8mm] at (5.6,-2.2) {};
+					\draw[uml synchronous message] (.1,-.9) -- node[above] {call} (2.7,-.9);
+					\draw[uml asynchronous message] (2.9,-1.8) -- node[above] {signal} (5.5,-1.8);
+					\draw[uml return message] (2.7,-2.8) -- node[above] {return} (.1,-2.8);
+				\end{tikzpicture}%
+			}%
+		}
 	\end{fancycolumns}
 \end{frame}
 
-\begin{frame}{Example of a Sequence Diagram}
-	\posthandout{\picWhite[page=24,width=\linewidth,trim=20 20 20 40,clip]{printedslides/2021wt/design}}
+\begin{frame}{Example: Requesting a Parcel Tracking Update}
+	\posthandout{%
+		\centering
+		\resizebox{0.7\linewidth}{!}{%
+			\begin{tikzpicture}
+				\node[uml participant] (customer) at (0,0) {customer:\\Customer};
+				\node[uml participant] (app) at (3,0) {app:\\TrackingApp};
+				\node[uml participant] (tracking) at (6,0) {tracking:\\TrackingService};
+				\node[uml participant] (depot) at (9,0) {depot:\\DepotSystem};
+				\draw[uml lifeline] (customer.south) -- (0,-6.1);
+				\draw[uml lifeline] (app.south) -- (3,-6.1);
+				\draw[uml lifeline] (tracking.south) -- (6,-6.1);
+				\draw[uml lifeline] (depot.south) -- (9,-6.1);
+				\node[uml activation, anchor=north, minimum height=54mm] at (customer.south) {};
+				\node[uml activation, minimum height=47mm] at (3,-3.15) {};
+				\node[uml activation, minimum height=33mm] at (6,-3.15) {};
+				\node[uml activation, minimum height=8mm] at (9,-2.7) {};
+				\draw[uml synchronous message] (.1,-.8) -- node[above] {requestUpdate(id)} (2.9,-.8);
+				\draw[uml synchronous message] (3.1,-1.5) -- node[above] {getStatus(id)} (5.9,-1.5);
+				\draw[uml synchronous message] (6.1,-2.3) -- node[above] {getLatestScan(id)} (8.9,-2.3);
+				\draw[uml return message] (8.9,-3.1) -- node[above] {out for delivery} (6.1,-3.1);
+				\draw[uml return message] (5.9,-4.8) -- node[above] {status} (3.1,-4.8);
+				\draw[uml return message] (2.9,-5.5) -- node[above] {status} (.1,-5.5);
+			\end{tikzpicture}%
+		}%
+	}
 \end{frame}
 
 \subsection{Rules for Sequence Diagrams}
@@ -76,4 +83,3 @@
 \begin{frame}{\insertsubsection\ \mytitlesource{\umlspec}}
 	\centering\slideMindmapUMLdiagrams{blue}{blue}{blue}{blue}{}{blue}{}{}{}
 \end{frame}
-

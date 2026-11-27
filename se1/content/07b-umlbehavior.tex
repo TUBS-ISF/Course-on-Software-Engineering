@@ -1,0 +1,410 @@
+\xkcdframe{844}
+
+\subsection{Activity Diagrams}
+\begin{frame}{\insertsubsection}
+	\begin{fancycolumns}[animation=none]
+		\posthandout{%
+			\centering
+			\resizebox{\linewidth}{!}{%
+				\begin{tikzpicture}[node distance=7mm]
+					\node[uml initial] (initial) {};
+					\node[uml action, right=of initial] (first) {activity};
+					\node[uml action, right=of first] (second) {activity};
+					\node[uml final, right=of second] (final) {};
+					\node[above=3mm of initial] {initialization};
+					\node[above=3mm of final] {completion};
+					\draw[uml flow] (initial) -- (first);
+					\draw[uml flow] (first) -- node[above] {flow} (second);
+					\draw[uml flow] (second) -- (final);
+				\end{tikzpicture}%
+			}%
+		}
+		%\posthandout{\pic[page=3,width=\linewidth,trim=60 140 450 150,clip]{modeling/09-modeling_drawings}}
+		\nextcolumn
+		\begin{definition}{Activity Diagram \deutsch{Aktivitätsdiagramm}}
+			An \emph{activity diagram} is a diagram visualizing activities and their order of execution. An activity diagram contains \emph{activities} (rounded box) that are connected by means of \emph{flows} (solid arrows). The execution begins at the \emph{initialization} (filled circle) and ends with the \emph{completion} node (bull's eye). \deutsch{Aktivität, Fluss, Startzustand, Endzustand}
+		\end{definition}
+		\pause%
+		\begin{note}{Rules for Activity Diagrams}
+			\begin{itemize}
+				\item exactly one initialization node
+				\item at least one activity
+				\item every activity has one incoming and one outgoing flow
+				\item every activity is reachable from initialization
+				\item completion is reachable from every activity
+			\end{itemize}
+		\end{note}
+		% What is the difference between activity and action? \umluserguide
+	\end{fancycolumns}
+\end{frame}
+
+\begin{frame}{Example: Fulfilling an Order}
+	\posthandout{%
+		\centering
+		\resizebox{.85\linewidth}{!}{%
+			\begin{tikzpicture}[node distance=12mm]
+				\node[uml initial] (initial) {};
+				\node[uml action, right=of initial] (place) {Place order};
+				\node[uml action, right=of place] (prepare) {Prepare order};
+				\node[uml action, right=of prepare] (receive) {Receive order};
+				\node[uml final, right=of receive] (final) {};
+				\draw[uml flow] (initial) -- (place);
+				\draw[uml flow] (place) -- (prepare);
+				\draw[uml flow] (prepare) -- (receive);
+				\draw[uml flow] (receive) -- (final);
+			\end{tikzpicture}%
+		}%
+	}
+\end{frame}
+
+\subsection{Branching and Merging in Activity Diagrams}
+\begin{frame}{\insertsubsection}
+	\begin{fancycolumns}[animation=none]
+		\posthandout{%
+			\centering
+			\resizebox{\linewidth}{!}{%
+				\begin{tikzpicture}
+					\node[uml decision] (branch) at (0,0) {};
+					\node[uml action] (first) at (2.6,.9) {activity};
+					\node[uml action] (second) at (2.6,-.9) {activity};
+					\node[uml decision] (merge) at (5.2,0) {};
+					\draw[uml flow] (-1,0) -- (branch);
+					\draw[uml flow] (branch.north) |- node[above,near end] {[condition]} (first);
+					\draw[uml flow] (branch.south) |- node[below,near end] {[else]} (second);
+					\draw[uml flow] (first) -| (merge.north);
+					\draw[uml flow] (second) -| (merge.south);
+					\draw[uml flow] (merge) -- (6.2,0);
+					\node[below left=2mm and 1mm of branch] {branch};
+					\node[below right=2mm and 1mm of merge] {merge};
+				\end{tikzpicture}%
+			}%
+		}
+		\nextcolumn
+		\begin{definition}{{Branching and Merging \mysource{\umluserguide}}}
+			\textbf{Motivation}: model control flow that depends on certain conditions (i.e., actions that may happen)
+			
+			\textbf{Branching}: A \emph{branch} has exactly one incoming and two or more outgoing flows. Each outgoing flow has a Boolean expression called \emph{guard}, which is evaluated on entering the branch. \deutsch{Verzweigung}
+			
+			\textbf{Merging}: A \emph{merge} has two or more incoming and exactly one outgoing flow. \deutsch{Zusammenführung}
+		\end{definition}
+		\pause
+		\begin{note}{Further Rules for Activity Diagrams}
+			\begin{itemize}
+				\item guards on outgoing flows should not overlap (flow of control is unambiguous)
+				\item guards should cover all possibilities (flow of control does not freeze)
+				\item keyword \emph{else} possible for one guard \deutsch{sonst}
+			\end{itemize}
+		\end{note}
+	\end{fancycolumns}
+\end{frame}
+
+\begin{frame}{Example: Delivery or Pickup}
+	\posthandout{%
+		\centering
+		The customer chooses delivery or pickup when placing the order.\par\vspace{5mm}
+		\resizebox{.95\linewidth}{!}{%
+			\begin{tikzpicture}
+				\node[uml initial] (initial) at (0,0) {};
+				\node[uml action] (place) at (1.5,0) {Place\\order};
+				\node[uml action] (prepare) at (3.7,0) {Prepare\\order};
+				\node[uml decision] (branch) at (5.4,0) {};
+				\node[uml action] (ship) at (7.2,.9) {Ship order};
+				\node[uml action] (pickup) at (7.2,-.9) {Set aside\\for pickup};
+				\node[uml decision] (merge) at (9,0) {};
+				\node[uml action] (receive) at (10.7,0) {Receive\\order};
+				\node[uml final] (final) at (12.2,0) {};
+				\draw[uml flow] (initial) -- (place);
+				\draw[uml flow] (place) -- (prepare);
+				\draw[uml flow] (prepare) -- (branch);
+				\draw[uml flow] (branch.north) |- (ship);
+				\draw[uml flow] (branch.south) |- (pickup);
+				\node[above] at (5.4,.9) {[delivery]};
+				\node[below] at (5.4,-.9) {[pickup]};
+				\draw[uml flow] (ship) -| (merge.north);
+				\draw[uml flow] (pickup) -| (merge.south);
+				\draw[uml flow] (merge) -- (receive);
+				\draw[uml flow] (receive) -- (final);
+			\end{tikzpicture}%
+		}%
+	}
+\end{frame}
+
+\subsection{Forking and Joining in Activity Diagrams}
+\begin{frame}{\insertsubsection}
+	\begin{fancycolumns}[animation=none]
+		\posthandout{%
+			\centering
+			\resizebox{\linewidth}{!}{%
+				\begin{tikzpicture}
+					\node[uml fork join, minimum width=1mm, minimum height=24mm] (fork) at (0,0) {};
+					\node[uml action] (first) at (2.6,.8) {activity};
+					\node[uml action] (second) at (2.6,-.8) {activity};
+					\node[uml fork join, minimum width=1mm, minimum height=24mm] (join) at (5.2,0) {};
+					\draw[uml flow] (-1,0) -- (fork);
+					\draw[uml flow] ($(fork.east)+(0,.8)$) -- (first);
+					\draw[uml flow] ($(fork.east)+(0,-.8)$) -- (second);
+					\draw[uml flow] (first) -- ($(join.west)+(0,.8)$);
+					\draw[uml flow] (second) -- ($(join.west)+(0,-.8)$);
+					\draw[uml flow] (join) -- (6.2,0);
+					\node[below=2mm of fork] {fork};
+					\node[below=2mm of join] {join};
+				\end{tikzpicture}%
+			}%
+		}
+		\nextcolumn
+		\begin{definition}{{Forking and Joining \mysource{\umluserguide}}}
+			\textbf{Motivation}: model concurrent control flows (i.e., activities that run in parallel)
+			
+			\textbf{Forking}: A \emph{fork} (thick horizontal or vertical line) has exactly one incoming and two or more outgoing flows. \deutsch{Gabelung}
+			
+			\textbf{Joining}: A \emph{join} (thick horizontal or vertical line) has two or more incoming and exactly one outgoing flow. \deutsch{Vereinigung}
+		\end{definition}
+		\pause
+		\begin{note}{Further Rules for Activity Diagrams}
+			\begin{itemize}
+				\item branched paths must be merged eventually \deutsch{letztendlich}
+				\item forked paths must be joined eventually
+				\item only outgoing edges of branch nodes have guards
+			\end{itemize}
+		\end{note}
+	\end{fancycolumns}
+\end{frame}
+
+% The swimlane version preserves the same activities and flows.
+\newcommand{\orderConcurrentExample}[1]{%
+	\resizebox{.96\linewidth}{!}{%
+		\begin{tikzpicture}
+			\ifnum#1=1
+				\def\customerY{2.6}
+				\draw[draw=foreground] (-.8,1.7) rectangle (15.6,3.5);
+				\draw[draw=foreground] (-.8,-1.7) rectangle (15.6,1.7);
+				\draw[draw=foreground] (0,-1.7) -- (0,3.5);
+				\node[rotate=90] at (-.4,2.6) {Customer};
+				\node[rotate=90] at (-.4,0) {Store};
+			\else
+				\def\customerY{0}
+			\fi
+			\node[uml initial] (initial) at (.4,\customerY) {};
+			\node[uml action] (place) at (1.7,\customerY) {Place\\order};
+			\node[uml fork join, minimum width=1mm, minimum height=24mm] (fork) at (3.4,0) {};
+			\node[uml action] (prepare) at (5.1,.8) {Prepare\\order};
+			\node[uml action] (receipt) at (5.1,-.8) {Issue\\receipt};
+			\node[uml fork join, minimum width=1mm, minimum height=24mm] (join) at (6.8,0) {};
+			\node[uml decision] (branch) at (7.8,0) {};
+			\node[uml action] (ship) at (9.6,.8) {Ship order};
+			\node[uml action] (pickup) at (9.6,-.8) {Set aside\\for pickup};
+			\node[uml decision] (merge) at (11.4,0) {};
+			\node[uml action] (receive) at (13.1,\customerY) {Receive\\order};
+			\node[uml final] (final) at (14.7,\customerY) {};
+			\draw[uml flow] (initial) -- (place);
+			\ifnum#1=1
+				\draw[uml flow] (place.south) |- (fork.west);
+			\else
+				\draw[uml flow] (place) -- (fork);
+			\fi
+			\draw[uml flow] ($(fork.east)+(0,.8)$) -- (prepare);
+			\draw[uml flow] ($(fork.east)+(0,-.8)$) -- (receipt);
+			\draw[uml flow] (prepare) -- ($(join.west)+(0,.8)$);
+			\draw[uml flow] (receipt) -- ($(join.west)+(0,-.8)$);
+			\draw[uml flow] (join) -- (branch);
+			\draw[uml flow] (branch.north) |- (ship);
+			\draw[uml flow] (branch.south) |- (pickup);
+			\node[above] at (7.8,.8) {[delivery]};
+			\node[below] at (7.8,-.8) {[pickup]};
+			\draw[uml flow] (ship) -| (merge.north);
+			\draw[uml flow] (pickup) -| (merge.south);
+			\ifnum#1=1
+				\draw[uml flow] (merge.east) -| (receive.south);
+			\else
+				\draw[uml flow] (merge) -- (receive);
+			\fi
+			\draw[uml flow] (receive) -- (final);
+		\end{tikzpicture}%
+	}%
+}
+
+\begin{frame}{Example: Preparing the Order and Receipt}
+	\posthandout{\centering\orderConcurrentExample{0}}
+\end{frame}
+
+\subsection{Swimlanes in Activity Diagrams}
+\begin{frame}{\insertsubsection}
+	\begin{fancycolumns}[animation=none]
+		\posthandout{%
+			\centering
+			\resizebox{\linewidth}{!}{%
+				\begin{tikzpicture}
+					\draw[draw=foreground] (0,0) rectangle (6,1.3);
+					\draw[draw=foreground] (0,-1.3) rectangle (6,0);
+					\draw[draw=foreground] (1,1.3) -- (1,-1.3);
+					\node[rotate=90] at (.5,.65) {Customer};
+					\node[rotate=90] at (.5,-.65) {Store};
+					\node[uml action] (place) at (2.3,.65) {activity};
+					\node[uml action] (prepare) at (4.7,-.65) {activity};
+					\draw[uml flow] (place) -| (prepare);
+				\end{tikzpicture}%
+			}%
+		}
+		\nextcolumn
+		\begin{definition}{{Swimlanes \mysource{\umluserguide}}}
+			\textbf{Motivation}: group activities according to responsibilities
+			
+			\textbf{Swimlane}: An activity diagram may have no or at least two swimlanes. A \emph{swimlane} (rectangle) represents a high-level responsibility activities within an activity diagram. \deutsch{Verantwortlichkeitsbereiche}
+		\end{definition}
+		\pause
+		\begin{note}{Further Rules for Activity Diagrams}
+			\begin{itemize}
+				\item each swimlane has a name unique within its diagram
+				\item every activity belongs to exactly one swimlane
+				\item only flows may cross swimlanes
+			\end{itemize}
+		\end{note}
+	\end{fancycolumns}
+\end{frame}
+
+\begin{frame}{Example: Responsibilities for an Order}
+	\posthandout{\centering\orderConcurrentExample{1}}
+\end{frame}
+
+\subsection{Activity and State Machine Diagrams}
+\begin{frame}{\insertsubsection}
+	\begin{fancycolumns}
+		\begin{note}{\umluserguide:}
+			We can visualize the dynamics of execution in two ways: by emphasizing the flow of control from activity to activity (\emph{activity diagrams}) or by emphasizing the potential states and transitions among those states (\emph{state machine diagrams}).
+		\end{note}
+	\end{fancycolumns}
+\end{frame}
+
+\subsection{State Machine Diagrams}
+\begin{frame}[label=statemachineslide]{\insertsubsection}
+	\begin{fancycolumns}
+		\begin{definition}{State Machine Diagram \deutsch{Zustandsdiagramm}}
+			A \emph{state machine diagram} specifies the sequences of states the (a part of) the system goes through during its lifetime in response to events, together with its responses to those events. Every \emph{state} (rectangle with rounded corners) is characterized by a condition or situation. An \emph{event} is an occurrence of a stimulus that can trigger a state transition. A \emph{transition} (solid arrow) is a relationship between two states. \deutsch{Zustand, Ereignis, Zustandsübergang} \mysource{adapted from \umluserguide}
+		\end{definition}
+		\pause%
+		\begin{note}{Rules for State Machine Diagrams}
+			there is a single \emph{initial state} (filled circle) and any number of \emph{final states} (bull's eye) \deutsch{Start- und Zielzustand} --- see exception below
+		\end{note}
+		\nextcolumn
+		\posthandout{%
+			\centering
+			\resizebox{\linewidth}{!}{%
+				\begin{tikzpicture}[node distance=8mm]
+					\node[uml initial] (initial) {};
+					\node[uml state, right=of initial] (first) {state};
+					\node[uml state, right=of first] (second) {state};
+					\node[uml final, right=of second] (final) {};
+					\node[above=3mm of initial] {initial};
+					\node[above=3mm of final] {final};
+					\draw[uml transition] (initial) -- (first);
+					\draw[uml transition] (first) -- node[above] {event} (second);
+					\draw[uml transition] (second) -- (final);
+				\end{tikzpicture}%
+			}%
+		}
+	\end{fancycolumns}
+\end{frame}
+
+% The hierarchical version groups the same parcel states and shares cancellation.
+\newcommand{\parcelStateExample}[1]{%
+	\resizebox{.98\linewidth}{!}{%
+		\begin{tikzpicture}
+			\ifnum#1=1
+				\node[uml composite state, minimum width=51mm, minimum height=20mm] (preparing) at (3.2,.25) {};
+				\node[anchor=north] at (3.2,1.25) {Preparing};
+				\node[uml composite state, minimum width=54mm, minimum height=40mm] (delivery) at (9,-.75) {};
+				\node[anchor=north] at (9,1.25) {Delivery};
+				\node[uml initial] (prepareinitial) at (1.15,0) {};
+				\node[uml initial] (deliveryinitial) at (6.6,0) {};
+			\fi
+			\node[uml initial] (initial) at (0,0) {};
+			\node[uml state] (registered) at (2.4,0) {Registered};
+			\node[uml state] (ready) at (4.7,0) {Ready for\\dispatch};
+			\node[uml state] (transit) at (7.9,0) {In transit};
+			\node[uml state] (out) at (10.4,0) {Out for\\delivery};
+			\node[uml state] (pickup) at (10.4,-2) {Awaiting\\pickup};
+			\node[uml state] (delivered) at (13.5,0) {Delivered};
+			\node[uml state] (returned) at (13.5,-2) {Returned\\to sender};
+			\node[uml state] (cancelled) at (3.55,-2) {Cancelled};
+			\node[uml final] (done) at (15.2,0) {};
+			\node[uml final] (returnfinal) at (15.2,-2) {};
+			\node[uml final] (cancelfinal) at (3.55,-3.3) {};
+			\ifnum#1=1
+				\draw[uml transition] (initial) -- (preparing.west |- initial);
+				\draw[uml transition] (prepareinitial) -- (registered);
+				\draw[uml transition] (ready.east) -- node[above=5mm, xshift=-10mm] {dispatched} (delivery.west |- ready.east);
+				\draw[uml transition] (deliveryinitial) -- (transit);
+				\draw[uml transition] (preparing.south -| cancelled.north) -- node[right] {cancel} (cancelled);
+			\else
+				\draw[uml transition] (initial) -- (registered);
+				\draw[uml transition] (ready) -- node[above=5mm] {dispatched} (transit);
+				\draw[uml transition] (registered.south) |- node[pos=.25,left] {cancel} (cancelled.west);
+				\draw[uml transition] (ready.south) |- node[pos=.25,right] {cancel} (cancelled.east);
+			\fi
+			\draw[uml transition] (registered) -- node[above=5mm] {sorted} (ready);
+			\draw[uml transition] (transit) -- node[above=5mm] {loaded} (out);
+			\ifnum#1=1
+				\draw[uml transition] (out) -- node[above=5mm, xshift=9mm] {delivered} (delivered);
+				\draw[uml transition] (pickup) -- node[below=5mm, xshift=12mm] {pickup expired} (returned);
+			\else
+				\draw[uml transition] (out) -- node[above=5mm] {delivered} (delivered);
+				\draw[uml transition] (pickup) -- node[below=5mm] {pickup expired} (returned);
+			\fi
+			\draw[uml transition] (out) -- node[left] {delivery failed} (pickup);
+			\draw[uml transition] (pickup.north east) -- node[below right] {collected} (delivered.south west);
+			\draw[uml transition] (delivered) -- (done);
+			\draw[uml transition] (returned) -- (returnfinal);
+			\draw[uml transition] (cancelled) -- (cancelfinal);
+		\end{tikzpicture}%
+	}%
+}
+
+\begin{frame}{Example: Lifecycle of a Parcel}
+	\posthandout{\centering\parcelStateExample{0}}
+\end{frame}
+
+\subsection{Hierarchical State Machine Diagrams}
+\begin{frame}{\insertsubsection}
+	\begin{fancycolumns}
+		\begin{definition}{{Simple and Composite States \mysource{\umluserguide}}}
+			\textbf{Motivation}: avoid duplicated transitions, improve overview in complex state machine diagrams
+			
+			\textbf{Simple State}: \mycite{A \emph{simple state} is a state that has no substructure.} \deutsch{einfacher Zustand}
+			
+			\textbf{Composite State}: \mycite{A state that has substates (i.e., nested states) is called a \emph{composite state}.} \deutsch{komplexer Zustand}
+		\end{definition}
+		\pause
+		\begin{note}{Rules for State Machine Diagrams}
+			\begin{itemize}
+				\item every composite state has its own single \emph{initial state} \deutsch{Startzustand}
+				\item substates may be nested to any level
+			\end{itemize}
+		\end{note}
+		\nextcolumn
+		\posthandout{%
+			\centering
+			\resizebox{\linewidth}{!}{%
+				\begin{tikzpicture}
+					\node[uml composite state, minimum width=60mm, minimum height=25mm] (composite) at (3.4,0) {};
+					\node[anchor=north] at (3.4,1.25) {composite state};
+					\node[uml initial] (initial) at (1.2,-.2) {};
+					\node[uml state] (first) at (2.6,-.2) {simple\\state};
+					\node[uml state] (second) at (4.8,-.2) {simple\\state};
+					\draw[uml transition] (initial) -- (first);
+					\draw[uml transition] (first) -- (second);
+				\end{tikzpicture}%
+			}%
+		}
+	\end{fancycolumns}
+\end{frame}
+
+\begin{frame}{Example: Hierarchical Parcel Lifecycle}
+	\posthandout{\centering\parcelStateExample{1}}
+\end{frame}
+
+\begin{frame}{Recap: 14 Types of UML Diagrams\ \mytitlesource{\umlspec}}
+	\slideMindmapUMLdiagrams{blue}{blue}{blue}{red}{}{}{}{}{}
+\end{frame}
+
+
+

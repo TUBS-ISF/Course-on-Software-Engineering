@@ -31,7 +31,7 @@
 	\item \sommerville\mychapter{22} Project Management
 	\item \ludewiglichter\mychapter{7.2} \deutsch{Software-Projekte}
 }{
-		Give an example for a risk of a messenger app and specify probability, severity, and classification.
+	Give an example for a risk of a messenger app and specify probability, severity, and classification.
 
 	% \begin{enumerate}
 	% 	\item<+-> Form groups of 2-3 students
@@ -130,7 +130,7 @@
 \end{frame}
 
 \section{Introduction to Requirements}
-\input{content/07a-requirements}
+\input{content/06a-requirements}
 \lessonslearned{
 	\item What kind of requirements exist and why?
 	\item User and System Requirements Document \deutsch{Lasten- und Pflichtenheft}
@@ -150,7 +150,7 @@
 }
 
 \section{Elicitation of Requirements}
-\input{content/07b-elicitation}
+\input{content/06b-elicitation}
 \lessonslearned{
 	\item Desired properties for requirements
 	\item Requirements engineering process?
@@ -169,7 +169,7 @@
 }
 
 \section{Documentation of Requirements}
-\input{content/07c-documentation}
+\input{content/06c-documentation}
 \lessonslearned{
 	\item Natural language and structured specification of requirements
 	\item Graphical specification with use case diagrams \deutsch{Anwendungsfalldiagramme}
@@ -187,7 +187,7 @@
 
 % TODO L08 SYSTEM MODELING
 
-\ifuniversity{tubs}{\date{December 9, 2025}}
+\ifuniversity{tubs}{\date{December 01, 2026 }}
 
 \author{Thomas Thüm}
 \lecture{System Modeling}{modeling}
@@ -208,7 +208,7 @@
 \end{frame}
 
 \section{Introduction to Modeling}
-\input{content/08a-modeling}
+\input{content/07a-modeling}
 \lessonslearned{
 	\item System modeling
 	\item Models as abstractions
@@ -224,13 +224,17 @@
 	\end{enumerate}
 }
 
-\section{Modeling Behavior with Activity Diagrams}
-\input{content/08b-activitydiagrams}
+\section{Modeling Behavior with Activity Diagrams \& State Machines}
+\input{content/07b-umlbehavior}
 \lessonslearned{
 	\item UML activity diagrams
-	\item Branching and merging
-	\item Forking and joining
-	\item Swimlanes
+	\begin{itemize}
+		\item Branching and merging
+		\item Forking and joining
+		\item Swimlanes
+	\end{itemize}
+	\item UML state machine diagrams
+	\item Hierarchical state machines
 	\item Next: How to model states of a system?
 }{
 	\item[] \umluserguide\mychapter{20}
@@ -244,36 +248,37 @@
 	\end{enumerate}
 }
 
-\section{Modeling Behavior with State Machines}
-\input{content/08c-statemachines}
+\section{Modeling Interaction with Sequence Diagrams}
+\input{content/07c-umlinteraction}
 \lessonslearned{
-	\item UML state machine diagrams
-	\item Hierarchical state machines
+	\item UML sequence diagrams
+	\item Notation and semantics of roles, lifelines, (stacked) activity, (a)synchronous message, return
 	\item Next: How to structure a system into subsystems?
 }{
-	\item[] \umluserguide\mychapter{22} 
-	% less suited introduction: \sommerville, Chapter 5.4.2 (p.\ 156--158)
+	\item \sommerville\mychapter{7.0--7.1} % TODO identify which of the pages are relevant to this part 196--209
+	\item \umlrefman\mychapter{9}
+	\item \umluserguide\mychapter{19}
 }{
-	Quiz in Stud.IP
-	\lectureqr{08}
+	Quiz in Stud.IP % identify syntactically wrong sequence diagrams
+	% \lectureqr{10} % TODO move old quiz
 }
 
 %\faq{
-	%	\item
-	%}{
-	%	\item
-	%}{
-	%	\item
-	%}
+%	\item
+%}{
+%	\item
+%}{
+%	\item
+%}
 
 \input{template/footer}
 
 % TODO L09 SOFTWARE ARCHITECTURE
 
-\ifuniversity{tubs}{\date{December 16, 2025}}
+\ifuniversity{tubs}{\date{December 08, 2026}}
 
 \author{Thomas Thüm}
-\lecture{Software Architecture}{architecture}
+\lecture{System and Software Design}{architecture}
 
 \begin{frame}{\insertsubtitle}
 	\alt<2->{%
@@ -293,21 +298,21 @@
 	}%
 \end{frame}
 
-\section{Introduction to Software Architecture}
-\input{content/09a-architecture}
+\section{Modeling Structure with Component \& Class Diagrams}
+\input{content/08a-umlstructure}
 \lessonslearned{
-	\item Software architecture: decomposition into subsystems
-	\item Goals: communication, reuse, critical requirements
-	\item Views: physical, logical, process, development
-	\item Next: How to model the components of a system?
+	\item UML class diagrams
+	\item Notation and semantics of association, role, multiplicity, (static) attribute, (static/abstract) operation, visibility modifiers, aggregation, composition, generalization, abstract class, interface, realization
+	\item Next: How to use UML models to specify software architecture?
 }{
+	\item[] \umluserguide\mychapter{4, 5, 9, 10}
 	\item[] \sommerville\mychapter{6.0--6.2}\mypages{167--175}
 }{
-	\begin{enumerate}
-		\item[] Invest five minutes trying to understand the Signal messenger by inspecting the \href{https://github.com/signalapp/Signal-Android}{source code of the Android client}
-		%\item Answer questionnaire
+		\begin{enumerate}
+		\item<+-> Form groups of 2--3 students
+		\item In isolation: Sketch a class diagram with 3--5 classes for a software of your choice. However, add exactly three errors violating the rules of class diagrams. \deutsch{Fehlersuchbild}
+		\item Group work: Exchange your diagrams with each other. Find and mark the errors with another color.
 	\end{enumerate}
-	\lectureqr{09}
 }
 %\only<3->{
 %  \item[A] Ich habe ein gutes Verständnis wie die App funktioniert.
@@ -317,14 +322,16 @@
 %  \item[E] Ich habe nichts wesentliches verstanden und möchte die 5 Minuten Lebenszeit zurück.
 %}
 
-\section{Modeling Structure with Component Diagrams}
-\input{content/09b-componentdiagrams}
+\section{Modeling Software Architecture}
+\input{content/08b-architecture}
 \lessonslearned{
-	\item UML component diagrams
-	\item Decompose of large systems with nesting
-	\item Next: What architectures have been successful?
+	\item Software architecture: decomposition into subsystems
+	\item Goals: communication, reuse, critical requirements
+	\item Views: physical, logical, process, development
+	\item Common architectural patterns: layered architecture, client-server, 3-tier, peer-to-peer, pipe-and-filter
+	\item Next: How to use UML models to specify software design?
 }{
-	\item[] \umluserguide\mychapter{15} 
+	\item[] \umluserguide\mychapter{15}
 	% less suited: \sommerville, Chapter 5.4.2 (p.\ 156--158)
 }{
 	\begin{enumerate}
@@ -334,92 +341,8 @@
 	\end{enumerate}
 }
 
-\section{Common Architectural Patterns}
-\input{content/09c-architecturalpatterns}
-\lessonslearned{
-	\item[] Common architectural patterns: layered architecture, client-server, 3-tier, peer-to-peer, pipe-and-filter
-	\item Next: How to model behavior within components?
-}{
-	\item \sommerville\mychapter{6.3}\mypages{175--184}
-}{
-	Questions?
-%	Quiz in Stud.IP
-%	\lectureqr{09}
-}
-
-%\faq{
-	%	\item
-	%}{
-	%	\item
-	%}{
-	%	\item
-	%}
-
-\input{template/footer}
-
-% TODO L10 SOFTWARE DESIGN
-
-\ifuniversity{tubs}{\date{January 6, 2026}}
-
-\author{Thomas Thüm}
-\lecture{Software Design}{design}
-
-\begin{frame}{\insertsubtitle}
-	\alt<2->{%
-		\projectcartoon{01}{how the customer explained it}
-		\projectcartoon{02}{how the project leader understood it}
-	}{%
-		\hprojectcartoon{01}{how the customer explained it}
-		\hprojectcartoon{02}{how the project leader understood it}
-	}%
-	\hprojectcartoon{03}{how the analyst designed it}
-	\hprojectcartoon{04}{how the programmer implemented it}
-	\alt<2->{%
-		\projectcartoon{13}{what the customer really needed}
-	}{%
-		\hprojectcartoon{13}{what the customer really needed}
-	}%
-\end{frame}
-
-\begin{frame}{Tired of Swings? What about Bikes?}
-	\xkcd{1673}{width=\linewidth}
-\end{frame}
-
-\section{Modeling Interactions with Sequence Diagrams}
-\input{content/10a-sequencediagrams}
-\lessonslearned{
-	\item Software design
-	\item Connection to requirements and architecture
-	\item UML sequence diagrams
-	\item Notation and semantics of roles, lifelines, (stacked) activity, (a)synchronous message, return
-	\item Next: How to model structure within components?
-}{
-	\item \sommerville\mychapter{7.0--7.1} % TODO identify which of the pages are relevant to this part 196--209
-	\item \umlrefman\mychapter{9}
-	\item \umluserguide\mychapter{19}
-}{
-	Quiz in Stud.IP % identify syntactically wrong sequence diagrams
-	\lectureqr{10}
-}
-
-\section{Modeling Structure with Class Diagrams}
-\input{content/10b-classdiagrams}
-\lessonslearned{
-	\item UML class diagrams
-	\item Notation and semantics of association, role, multiplicity, (static) attribute, (static/abstract) operation, visibility modifiers, aggregation, composition, generalization, abstract class, interface, realization
-	\item Next: How can we discuss software designs without diagrams?
-}{
-	\item[] \umluserguide\mychapter{4, 5, 9, 10} 
-}{
-	\begin{enumerate}
-		\item<+-> Form groups of 2--3 students
-		\item In isolation: Sketch a class diagram with 3--5 classes for a software of your choice. However, add exactly three errors violating the rules of class diagrams. \deutsch{Fehlersuchbild}
-		\item Group work: Exchange your diagrams with each other. Find and mark the errors with another color.
-	\end{enumerate}
-}
-
-\section{Common Design Patterns}
-\input{content/10c-designpatterns}
+\section{Software Design Patterns}
+\input{content/08c-designpatterns}
 \lessonslearned{
 	\item Design patterns are solution ideas to reoccuring design problems
 	\item Creational patterns: Singleton
@@ -430,16 +353,27 @@
 	\item \gof\mychapter{3--5}
 }{
 	Questions?
-%	Later: Quiz in Stud.IP
-%	\lectureqr{11}
+	%	Later: Quiz in Stud.IP
+	%	\lectureqr{11}
 }
 
 %\faq{
-	%	\item
-	%}{
-	%	\item
-	%}{
-	%	\item
-	%}
+%	\item
+%}{
+%	\item
+%}{
+%	\item
+%}
+
+\input{template/footer}
+
+
+%\faq{
+%	\item
+%}{
+%	\item
+%}{
+%	\item
+%}
 
 \input{template/footer}

@@ -1,0 +1,33 @@
+% UML notation built from the standard TikZ shapes and arrow libraries.
+% Use these styles on nodes and paths inside a tikzpicture. Adjust dimensions
+% per diagram with ordinary TikZ options.
+% Initial/final, action, decision, state and participant are node styles;
+% flow, transition, lifeline and message styles are for \draw paths.
+% Use fit=(...) for swimlanes and composite states, and minimum height/width
+% for fork/join bars, activations and interaction frames.
+\tikzset{
+	uml initial/.style={circle, fill=foreground, inner sep=0pt, minimum size=3mm},
+	uml final/.style={circle, draw=foreground, fill=foreground, double=background,
+		double distance=1pt, line width=.5pt, inner sep=0pt, minimum size=4.5mm},
+	uml flow/.style={draw=foreground, semithick, -{>[length=2mm,width=2mm]}},
+	uml action/.style={draw=foreground, fill=background, rounded corners=3mm,
+		minimum width=17mm, minimum height=8mm, align=center},
+	uml decision/.style={diamond, draw=foreground, fill=background,
+		aspect=2, inner sep=0pt, minimum width=7mm, minimum height=5mm},
+	uml fork join/.style={fill=foreground, inner sep=0pt,
+		minimum width=18mm, minimum height=1mm},
+	uml swimlane/.style={rectangle, draw=foreground, inner sep=3mm},
+	uml state/.style={draw=foreground, fill=background, rounded corners=2mm,
+		minimum width=17mm, minimum height=8mm, align=center},
+	uml composite state/.style={uml state, fill=none, inner sep=4mm},
+	uml transition/.style={uml flow},
+	uml participant/.style={rectangle, draw=foreground, fill=background,
+		minimum width=18mm, minimum height=7mm, align=center},
+	uml lifeline/.style={draw=foreground, dashed},
+	uml activation/.style={rectangle, draw=foreground, fill=background,
+		inner sep=0pt, minimum width=2mm},
+	uml synchronous message/.style={draw=foreground, semithick, -{Triangle}},
+	uml asynchronous message/.style={uml flow},
+	uml return message/.style={uml flow, dashed},
+	uml interaction frame/.style={rectangle, draw=foreground, inner sep=3mm},
+}
