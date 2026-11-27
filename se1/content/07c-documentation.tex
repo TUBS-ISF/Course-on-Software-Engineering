@@ -102,13 +102,13 @@
 			]
 
 			% Use cases
-			\node[usecase] (book)   at (2.5,4.4) {Book seat};
+			\node[usecase] (usecase)   at (2.5,4.4) {Use Case};
 
 			% System boundary
 			\draw[thick] (-1,1) rectangle (5,8);
 			\node[anchor=north east] at (4.8, 7.8)  {Subject};
 			% Associations
-			\draw (-1.55,4.4) -- node[midway,above] {association} (book.west);
+			\draw (-1.55,4.4) -- node[midway,above] {association} (usecase.west);
 
 			% Customer actor
 			\draw (-2,4.95) circle (0.18);
