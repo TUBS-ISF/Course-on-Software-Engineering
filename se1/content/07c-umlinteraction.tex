@@ -18,17 +18,20 @@
 					\node[uml participant] (caller) at (0,0) {caller};
 					\node[uml participant] (callee) at (2.8,0) {callee};
 					\node[uml participant] (receiver) at (5.6,0) {receiver};
-					\draw[uml lifeline] (caller.south) -- (0,-4.5);
-					\draw[uml lifeline] (callee.south) -- (2.8,-4.5);
-					\draw[uml lifeline] (receiver.south) -- (5.6,-4.5);
-					\node[uml activation, minimum height=35mm] at (0,-1.8) {};
-					\node[uml activation, minimum height=25mm] at (2.8,-1.85) {};
-					\node[uml activation, minimum height=18mm] at (5.6,-2.2) {};
+					\draw[uml lifeline] (caller.south) -- (0,-6.5);
+					\draw[uml lifeline] (callee.south) -- (2.8,-6.5);
+					\draw[uml lifeline] (receiver.south) -- (5.6,-5);
+					\node[uml activation, minimum height=54mm] at (0,-3.1) {};
+					\node[uml activation, minimum height=52mm] at (2.8,-3.2) {};
+					\node[uml activation, anchor=north, minimum height=30mm] at (5.6,-1.4) {};
+					\node[uml activation, minimum height=4mm] at (2.95,-2.75) {};
 					\draw[uml synchronous message] (.1,-.9) -- node[above] {sync call} (2.7,-.9);
-					\draw[uml asynchronous message] (2.9,-1.8) -- node[above] {async signal S1} (5.5,-1.8);
-					\draw[uml asynchronous message] (2.9,-2.4) -- node[above] {async signal S2} (5.5,-2.4);
-					\draw[uml return message] (5.5,-3) -- node[above] {async signal S1} (2.9,-3);
-					\draw[uml return message] (2.7,-2.8) -- node[above] {sync return} (.1,-2.8);
+					\draw[uml asynchronous message] (2.9,-1.4) -- node[above] {async signal S1} (5.5,-1.4);
+					\draw[uml synchronous message] (2.9,-2.15) -- (3.55,-2.15) node[right] {selfCall()} |- (3.05,-2.55);
+					\draw[uml return message] (5.5,-4.4) -- node[above] {async return S1} (2.9,-4.4);
+					\draw[uml asynchronous message] (2.9,-5) -- node[above] {destroy} (5.6,-5);
+					\pic at (5.6,-5) {uml destruction};
+					\draw[uml return message] (2.7,-5.5) -- node[above] {sync return} (.1,-5.5);
 				\end{tikzpicture}%
 			}%
 		}
@@ -55,20 +58,117 @@
 				\node[uml activation, minimum height=32mm] at (6.4,-3.1) {};
 				\node[uml activation, minimum height=9mm] at (9.6,-2.75) {};
 				\node[uml activation, minimum height=29mm] at (12.8,-5.35) {};
+				\node[uml activation, minimum height=4mm] at (12.95,-4.95) {};
 				\node[uml activation, minimum height=5mm] at (0,-6.65) {};
 				\draw[uml synchronous message] (.1,-.8) -- node[above] {requestUpdate(id)} (3.1,-.8);
 				\draw[uml synchronous message] (3.3,-1.5) -- node[above] {getStatus(id)} (6.3,-1.5);
 				\draw[uml synchronous message] (6.5,-2.3) -- node[above] {getLatestScan(id)} (9.5,-2.3);
 				\draw[uml return message] (9.5,-3.2) -- node[above] {out for delivery} (6.5,-3.2);
 				\draw[uml asynchronous message] (6.5,-3.9) -- node[above] {sendNotification(id, status)} (12.7,-3.9);
+				\draw[uml synchronous message] (12.9,-4.35) -- (13.45,-4.35) node[right] {format()} |- (13.05,-4.75);
 				\draw[uml return message] (6.3,-4.7) -- node[above] {status} (3.3,-4.7);
 				\draw[uml return message] (3.1,-5.4) -- node[above] {update} (.1,-5.4);
 				\draw[uml asynchronous message] (12.7,-6.4) -- node[above] {notify(status)} (.1,-6.4);
 			\end{tikzpicture}%
 		}\par
-		\small
-		\textbf{Synchronous:} tracking waits for the depot's scan before continuing.\\
-		\textbf{Asynchronous:} tracking returns the status without waiting for the notification.
+	}
+\end{frame}
+
+\begin{frame}{Sequence Diagrams: Alternatives and Options}
+	\begin{fancycolumns}[animation=none]
+		\begin{definition}{Combined Fragments \mysource{\href{https://www.softwareideas.net/sequence-diagram-opt-vs-alt}{Software Ideas Modeler}}}
+			\begin{itemize}
+				\item groups interactions in a labeled frame
+				\item employed for control flow
+				\item \textbf{alt}: execute at most one alternative whose guard is true
+				\item \textbf{opt}: execute the interaction only when its guard is true
+				\item Other types considered in literature
+			\end{itemize}
+			
+		\end{definition}
+		\begin{note}{Rules for alt/opt Fragments}
+			\begin{itemize}
+				\item Conditions are written in square brackets
+				\item Alternatives are separated by dashed lines
+			\end{itemize}
+		\end{note}
+		\nextcolumn
+		\posthandout{%
+			\centering
+			\resizebox{.84\linewidth}{!}{%
+				\begin{tikzpicture}
+					\node[uml participant] (service) at (0,0) {service};
+					\node[uml participant] (user) at (4.2,0) {user};
+					\draw[uml lifeline] (service.south) -- (0,-6.7);
+					\draw[uml lifeline] (user.south) -- (4.2,-6.7);
+					\node[uml activation, anchor=north, minimum height=60mm] at (service.south) {};
+					\node[uml activation, anchor=north, minimum height=4mm] at (4.2,-2.15) {};
+					\node[uml activation, anchor=north, minimum height=4mm] at (4.2,-3.65) {};
+					\node[uml activation, anchor=north, minimum height=4mm] at (4.2,-5.7) {};
+					\draw[uml connector] (-.7,-.8) rectangle (4.9,-4.1);
+					\pic at (-.7,-.8) {uml fragment header=alt};
+					\node[anchor=north west, inner sep=1pt] at (.25,-1.3) {[available]};
+					\draw[uml asynchronous message] (.1,-2.15) -- node[above] {showStatus()} (4.1,-2.15);
+					\draw[uml fragment divider] (-.7,-2.65) -- (4.9,-2.65);
+					\node[anchor=north west, inner sep=1pt] at (.25,-2.75) {[else]};
+					\draw[uml asynchronous message] (.1,-3.65) -- node[above] {showUnavailable()} (4.1,-3.65);
+					\draw[uml connector] (-.7,-4.35) rectangle (4.9,-6.2);
+					\pic at (-.7,-4.35) {uml fragment header=opt};
+					\node[anchor=north west, inner sep=1pt] at (.25,-4.85) {[notifications enabled]};
+					\draw[uml asynchronous message] (.1,-5.7) -- node[above] {sendNotification()} (4.1,-5.7);
+				\end{tikzpicture}%
+			}%
+		}
+	\end{fancycolumns}
+\end{frame}
+
+\begin{frame}{Example: Parcel Tracking with Alternatives and Options}
+	\posthandout{%
+		\centering
+		\resizebox{.74\linewidth}{!}{%
+			\begin{tikzpicture}
+				\node[uml participant] (customer) at (0,.25) {customer:\\Customer};
+				\node[uml participant] (app) at (3.2,.25) {app:\\TrackingApp};
+				\node[uml participant] (tracking) at (6.4,.25) {tracking:\\TrackingService};
+				\node[uml participant] (depot) at (9.6,.25) {depot:\\DepotSystem};
+				\node[uml participant] (notifications) at (12.8,.25) {notifications:\\NotificationService};
+				\draw[uml lifeline] (customer.south) -- (0,-9.9);
+				\draw[uml lifeline] (app.south) -- (3.2,-9.9);
+				\draw[uml lifeline] (tracking.south) -- (6.4,-9.9);
+				\draw[uml lifeline] (depot.south) -- (9.6,-9.9);
+				\draw[uml lifeline] (notifications.south) -- (12.8,-9.9);
+				\node[uml activation, anchor=north, minimum height=67.5mm] at (customer.south) {};
+				\node[uml activation, anchor=north, minimum height=62mm] at (3.2,-.7) {};
+				\node[uml activation, anchor=north, minimum height=51mm] at (6.4,-1.25) {};
+				\node[uml activation, anchor=north, minimum height=24mm] at (9.6,-1.8) {};
+				\node[uml activation, anchor=north, minimum height=39mm] at (12.8,-5.78) {};
+				\node[uml activation, minimum height=4mm] at (12.95,-8.75) {};
+				\node[uml activation, anchor=north, minimum height=4mm] at (0,-9.3) {};
+				\draw[uml synchronous message] (.1,-.7) -- node[above] {requestUpdate(id)} (3.1,-.7);
+				\draw[uml synchronous message] (3.3,-1.25) -- node[above] {getStatus(id)} (6.3,-1.25);
+				\draw[uml synchronous message] (6.5,-1.8) -- node[above] {getLatestScan(id)} (9.5,-1.8);
+
+				\draw[uml connector] (3.55,-2.15) rectangle (10.2,-4.45);
+				\pic at (3.55,-2.15) {uml fragment header=alt};
+				\node[anchor=north west, inner sep=1pt] at (3.65,-2.62) {[scan found]};
+				\draw[uml return message] (9.5,-3.2) -- node[above] {out for delivery} (6.5,-3.2);
+				\draw[uml fragment divider] (3.55,-3.45) -- (10.2,-3.45);
+				\node[anchor=north west, inner sep=1pt] at (3.65,-3.5) {[else]};
+				\draw[uml return message] (9.5,-4.2) -- node[above] {no scan available} (6.5,-4.2);
+
+				\draw[uml connector] (3.55,-4.7) rectangle (13.35,-5.95);
+				\pic at (3.55,-4.7) {uml fragment header=opt};
+				\node[anchor=north west, inner sep=1pt, font=\footnotesize] at (3.65,-5.17) {[notifications enabled]};
+				\draw[uml asynchronous message] (6.5,-5.78) -- node[above] {sendNotification(id, status)} (12.7,-5.78);
+				\draw[uml return message] (6.3,-6.35) -- node[above] {status} (3.3,-6.35);
+				\draw[uml return message] (3.1,-6.9) -- node[above] {update} (.1,-6.9);
+				\draw[uml connector] (-.65,-7.2) rectangle (15.3,-9.6);
+				\pic at (-.65,-7.2) {uml fragment header=opt};
+				\node[anchor=north west, inner sep=1pt] at (.25,-7.67) {[notifications enabled]};
+				\draw[uml synchronous message] (12.9,-8.15) -- (13.45,-8.15) node[right] {format()} |- (13.05,-8.55);
+				\draw[uml asynchronous message] (12.7,-9.3) -- node[above] {notify(status)} (.1,-9.3);
+			\end{tikzpicture}%
+		}\par
 	}
 \end{frame}
 
@@ -92,5 +192,5 @@
 
 \subsection*{Recap: 14 Types of UML Diagrams}
 \begin{frame}{\insertsubsection\ \mytitlesource{\umlspec}}
-	\centering\slideMindmapUMLdiagrams{blue}{blue}{blue}{blue}{}{blue}{}{}{}
+	\centering\slideMindmapUMLdiagrams{blue}{blue}{blue}{}{}{blue}{}{}{}
 \end{frame}

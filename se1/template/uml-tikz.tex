@@ -26,11 +26,21 @@
 	uml lifeline/.style={draw=foreground, dashed},
 	uml activation/.style={rectangle, draw=foreground, fill=background,
 		inner sep=0pt, minimum width=2mm},
+	pics/uml destruction/.style={code={
+		\draw[draw=foreground, line width=1pt]
+			(-2mm,-2mm) -- (2mm,2mm) (-2mm,2mm) -- (2mm,-2mm);
+	}},
 	uml synchronous message/.style={draw=foreground, semithick, -{Triangle}},
 	uml asynchronous message/.style={draw=foreground, semithick,
 		-{Straight Barb[length=2mm,width=2mm,line width=.4pt]}},
 	uml return message/.style={uml asynchronous message, dashed},
 	uml interaction frame/.style={rectangle, draw=foreground, inner sep=3mm},
+	uml fragment divider/.style={draw=foreground, dashed},
+	pics/uml fragment header/.style args={#1}{code={
+		\draw[draw=foreground, fill=background, semithick]
+			(0,0) -- (7mm,0) -- (7mm,-2.5mm) -- (5.5mm,-4mm) -- (0,-4mm) -- cycle;
+		\node[anchor=north west, inner sep=.5mm, font=\bfseries\scriptsize] at (0,0) {#1};
+	}},
 	uml class/.style={rectangle, draw=foreground, fill=background,
 		minimum width=20mm, minimum height=8mm, align=center, inner sep=2mm},
 	uml class compartments/.style={uml class, align=left, rectangle split, rectangle split parts=3,
