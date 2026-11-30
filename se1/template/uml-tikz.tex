@@ -27,7 +27,8 @@
 	uml activation/.style={rectangle, draw=foreground, fill=background,
 		inner sep=0pt, minimum width=2mm},
 	uml synchronous message/.style={draw=foreground, semithick, -{Triangle}},
-	uml asynchronous message/.style={uml flow},
-	uml return message/.style={uml flow, dashed},
+	uml asynchronous message/.style={draw=foreground, semithick,
+		-{Straight Barb[length=2mm,width=2mm,line width=.4pt]}},
+	uml return message/.style={uml asynchronous message, dashed},
 	uml interaction frame/.style={rectangle, draw=foreground, inner sep=3mm},
 }

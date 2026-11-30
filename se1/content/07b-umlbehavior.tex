@@ -101,7 +101,6 @@
 \begin{frame}{Example: Delivery or Pickup}
 	\posthandout{%
 		\centering
-		The customer chooses delivery or pickup when placing the order.\par\vspace{5mm}
 		\resizebox{.95\linewidth}{!}{%
 			\begin{tikzpicture}
 				\node[uml initial] (initial) at (0,0) {};
@@ -223,7 +222,7 @@
 	}%
 }
 
-\begin{frame}{Example: Preparing the Order and Receipt}
+\begin{frame}{Example: Parallel Processing with Forks}
 	\posthandout{\centering\orderConcurrentExample{0}}
 \end{frame}
 
@@ -262,7 +261,7 @@
 	\end{fancycolumns}
 \end{frame}
 
-\begin{frame}{Example: Responsibilities for an Order}
+\begin{frame}{Example: Responsibilities for an Order via Swimlanes}
 	\posthandout{\centering\orderConcurrentExample{1}}
 \end{frame}
 
@@ -311,9 +310,9 @@
 		\begin{tikzpicture}
 			\ifnum#1=1
 				\node[uml composite state, minimum width=51mm, minimum height=20mm] (preparing) at (3.2,.25) {};
-				\node[anchor=north] at (3.2,1.25) {Preparing};
+				\node[anchor=north] at (3.2,1.25) {\textbf{Preparing}};
 				\node[uml composite state, minimum width=54mm, minimum height=40mm] (delivery) at (9,-.75) {};
-				\node[anchor=north] at (9,1.25) {Delivery};
+				\node[anchor=north] at (9,1.25) {\textbf{Delivery}};
 				\node[uml initial] (prepareinitial) at (1.15,0) {};
 				\node[uml initial] (deliveryinitial) at (6.6,0) {};
 			\fi
@@ -386,7 +385,7 @@
 			\resizebox{\linewidth}{!}{%
 				\begin{tikzpicture}
 					\node[uml composite state, minimum width=60mm, minimum height=25mm] (composite) at (3.4,0) {};
-					\node[anchor=north] at (3.4,1.25) {composite state};
+					\node[anchor=north] at (3.4,1.25) {\textbf{Composite State}};
 					\node[uml initial] (initial) at (1.2,-.2) {};
 					\node[uml state] (first) at (2.6,-.2) {simple\\state};
 					\node[uml state] (second) at (4.8,-.2) {simple\\state};
