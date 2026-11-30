@@ -1,5 +1,5 @@
 \begin{frame}{Recap: 14 Types of UML Diagrams\ \mytitlesource{\umlspec}}
-	\slideMindmapUMLdiagrams{blue}{blue}{blue}{red}{}{}{visible on={<2->}}{}{}
+	\slideMindmapUMLdiagrams{blue}{blue}{blue}{red}{}{blue}{visible on={<2->}}{}{}
 \end{frame}
 
 \subsection{Component Diagrams}
@@ -9,12 +9,47 @@
 			A \emph{component} is a replaceable part of a system that conforms to and provides the realization of a set of interfaces. An \emph{interface} is a collection of operations that specify a service that is provided by or requested from a class or component. An interface that a component realizes is called a \emph{provided interface}, meaning an interface that the component provides as a service to other components. The interface that a component uses is called a \emph{required interface}, meaning an interface that the component conforms to when requesting services from other components. \deutsch{Komponente, angebotene/benötigte Schnittstelle}
 		\end{definition}
 		\nextcolumn
-		\posthandout{\picWhite[page=16,width=\linewidth,trim=225 20 25 40,clip]{printedslides/2021wt/architecture}}
+		\posthandout{%
+			\centering
+			\resizebox{\linewidth}{!}{%
+				\begin{tikzpicture}
+					\node[uml component] (consumer) at (0,0) {$\langle\!\langle$component$\rangle\!\rangle$\\Consumer};
+					\node[uml component] (provider) at (5,0) {$\langle\!\langle$component$\rangle\!\rangle$\\Provider};
+					\coordinate (interface) at (2.5,0);
+					\draw[uml connector] (consumer.east) -- ($(interface)+(-2mm,0)$);
+					\draw[uml connector] (provider.west) -- ($(interface)+(1.2mm,0)$);
+					\pic at (interface) {uml assembly};
+					\node[align=center] (requiredlabel) at (1.6,1.25) {required\\interface};
+					\node[align=center] (providedlabel) at (3.4,1.25) {provided\\interface};
+					\draw[draw=foreground, thin] (requiredlabel.south) -- ($(interface)+(-2mm,0)$);
+					\draw[draw=foreground, thin] (providedlabel.south) -- ($(interface)+(0,1.2mm)$);
+				\end{tikzpicture}%
+			}%
+		}
 	\end{fancycolumns}
 \end{frame}
 
-\begin{frame}{Example of a Component Diagram}
-	\posthandout{\picWhite[page=17,width=\linewidth,trim=0 20 0 40,clip]{printedslides/2021wt/architecture}}
+\begin{frame}{Example: Parcel Tracking Components}
+	\posthandout{%
+		\centering
+		\resizebox{.95\linewidth}{!}{%
+			\begin{tikzpicture}
+				\node[uml component] (app) at (0,0) {$\langle\!\langle$component$\rangle\!\rangle$\\TrackingApp};
+				\node[uml component] (tracking) at (5,0) {$\langle\!\langle$component$\rangle\!\rangle$\\TrackingService};
+				\node[uml component] (depot) at (10,0) {$\langle\!\langle$component$\rangle\!\rangle$\\DepotSystem};
+				\coordinate (trackingapi) at (2.5,0);
+				\coordinate (scanapi) at (7.5,0);
+				\draw[uml connector] (app.east) -- ($(trackingapi)+(-2mm,0)$);
+				\draw[uml connector] (tracking.west) -- ($(trackingapi)+(1.2mm,0)$);
+				\draw[uml connector] (tracking.east) -- ($(scanapi)+(-2mm,0)$);
+				\draw[uml connector] (depot.west) -- ($(scanapi)+(1.2mm,0)$);
+				\pic at (trackingapi) {uml assembly};
+				\pic at (scanapi) {uml assembly};
+				\node[above=3mm] at (trackingapi) {TrackingAPI};
+				\node[above=3mm] at (scanapi) {ScanAPI};
+			\end{tikzpicture}%
+		}%
+	}
 \end{frame}
 
 % TODO all current examples are missing situations in which a provided interface is to more than 1 required interfaces
@@ -30,8 +65,61 @@
 			\textbf{Ports and Delegates}: A \emph{port} is an explicit window into an encapsulated component. A \emph{delegate} connects provided or required interfaces with ports. 
 		\end{definition}
 		\nextcolumn
-		\posthandout{\picWhite[page=18,width=\linewidth,trim=225 20 25 40,clip]{printedslides/2021wt/architecture}}
+		\posthandout{%
+			\centering
+			\resizebox{\linewidth}{!}{%
+				\begin{tikzpicture}
+					\node[uml component, minimum width=64mm, minimum height=30mm] (outer) at (4,0) {};
+					\node[anchor=north, align=center] at (4,1.5) {$\langle\!\langle$component$\rangle\!\rangle$\\Composite};
+					\node[uml component] (inner) at (4.8,-.35) {$\langle\!\langle$component$\rangle\!\rangle$\\Subcomponent};
+					\coordinate (portpos) at (.8,-.35);
+					\coordinate (interface) at (-.3,-.35);
+					\draw[uml connector] (interface) -- (portpos) -- (inner.west);
+					\node[uml port] (port) at (portpos) {};
+					\pic at (interface) {uml provided interface};
+					\node (portlabel) at (-.3,.5) {port};
+					\draw[draw=foreground, thin] (portlabel.south) -- (port.north);
+					\node[below] at (2.1,-.35) {delegate};
+					\node[below=3mm, align=center] at (interface) {provided\\interface};
+				\end{tikzpicture}%
+			}%
+		}
 	\end{fancycolumns}
+\end{frame}
+
+\begin{frame}{Example: Inside the Tracking Service}
+	\posthandout{%
+		\centering
+		\resizebox{.96\linewidth}{!}{%
+			\begin{tikzpicture}
+				\node[uml component, minimum width=85mm, minimum height=32mm] (tracking) at (7,0) {};
+				\node[anchor=north, align=center] at (7,1.6) {$\langle\!\langle$component$\rangle\!\rangle$\\TrackingService};
+				\node[uml component] (app) at (-.8,-.35) {$\langle\!\langle$component$\rangle\!\rangle$\\TrackingApp};
+				\node[uml component] (handler) at (4.7,-.35) {$\langle\!\langle$component$\rangle\!\rangle$\\TrackingHandler};
+				\node[uml component] (gateway) at (9.3,-.35) {$\langle\!\langle$component$\rangle\!\rangle$\\ScanGateway};
+				\node[uml component] (depot) at (14.8,-.35) {$\langle\!\langle$component$\rangle\!\rangle$\\DepotSystem};
+				\coordinate (inputport) at (2.75,-.35);
+				\coordinate (outputport) at (11.25,-.35);
+				\coordinate (trackingapi) at (1.55,-.35);
+				\coordinate (scanaccess) at (7,-.35);
+				\coordinate (scanapi) at (12.45,-.35);
+				\draw[uml connector] (app.east) -- ($(trackingapi)+(-2mm,0)$);
+				\draw[uml connector] ($(trackingapi)+(1.2mm,0)$) -- (inputport) -- (handler.west);
+				\draw[uml connector] (handler.east) -- ($(scanaccess)+(-2mm,0)$);
+				\draw[uml connector] (gateway.west) -- ($(scanaccess)+(1.2mm,0)$);
+				\draw[uml connector] (gateway.east) -- (outputport) -- ($(scanapi)+(-2mm,0)$);
+				\draw[uml connector] (depot.west) -- ($(scanapi)+(1.2mm,0)$);
+				\node[uml port] at (inputport) {};
+				\node[uml port] at (outputport) {};
+				\pic at (trackingapi) {uml assembly};
+				\pic at (scanaccess) {uml assembly};
+				\pic at (scanapi) {uml assembly};
+				\node[above=5mm] at (trackingapi) {TrackingAPI};
+				\node[above=3mm] at (scanaccess) {ScanAccess};
+				\node[above=5mm] at (scanapi) {ScanAPI};
+			\end{tikzpicture}%
+		}%
+	}
 \end{frame}
 
 \subsection{Rules for Component Diagrams}
@@ -62,7 +150,7 @@
 \end{frame}
 
 \begin{frame}{Recap: 14 Types of UML Diagrams\ \mytitlesource{\umlspec}}
-	\centering\slideMindmapUMLdiagrams{blue}{blue}{blue}{blue}{red}{}{}{visible on={<-0>}}{}
+	\centering\slideMindmapUMLdiagrams{blue}{blue}{blue}{blue}{red}{blue}{}{visible on={<-0>}}{}
 \end{frame}
 
 \subsection{Class Diagrams}
@@ -83,7 +171,20 @@
 			% source: \umlrefman and https://coderanch.com/t/100225/engineering/defualt-multiplicity
 		}
 		\nextcolumn
-		\posthandout{\picWhite[page=13,width=\linewidth,trim=225 20 20 40,clip]{printedslides/2021wt/design}}
+		\posthandout{%
+			\centering
+			\resizebox{\linewidth}{!}{%
+				\begin{tikzpicture}
+					\node[uml class] (customer) at (0,0) {Customer};
+					\node[uml class] (parcel) at (4.5,0) {Parcel};
+					\draw[uml association] (customer) -- (parcel)
+						node[above, near start] {sender}
+						node[below, near start] {1}
+						node[above, near end] {parcels}
+						node[below, near end] {0..*};
+				\end{tikzpicture}%
+			}%
+		}
 		%\mynote{\umluserguide:}{\mycite{Class diagrams are the most common diagram found in modeling object-oriented systems.}}
 		% deliberatively ignore: fully qualified names such as java::awt::Rectangle, active classes, packages, dependencies, association names
 	\end{fancycolumns}
@@ -110,12 +211,34 @@
 		% TODO add primitive types? Int, Float, Boolean
 		% deliberatively ignore: responsibilities, modeling of own primitive types
 		\nextcolumn
-		\posthandout{\picWhite[page=14,width=\linewidth,trim=225 20 20 40,clip]{printedslides/2021wt/design}}
+		\posthandout{%
+			\centering
+			\resizebox{\linewidth}{!}{%
+				\begin{tikzpicture}
+					\node[uml class compartments] (customer) at (0,0) {Customer
+						\nodepart{second}
+						$-$ name: String
+						\nodepart{third}
+						$+$ getName(): String};
+					\node[uml class compartments] (parcel) at (6.2,0) {Parcel
+						\nodepart{second}
+						$-$ trackingId: String\\
+						\underline{$-$ createdCount: Integer}
+						\nodepart{third}
+						$+$ getStatus(): String\\
+						\underline{$+$ getCreatedCount(): Integer}};
+					\draw[uml association] (customer) -- (parcel)
+						node[above, near start] {sender}
+						node[below, near start] {1}
+						node[above, near end] {parcels}
+						node[below, near end] {0..*};
+				\end{tikzpicture}%
+			}%
+		}
 	\end{fancycolumns}
 \end{frame}
 	
-\subsection{Completeness of Attributes and Operations}
-\begin{frame}{\insertsubsection}
+\begin{frame}{Completeness of Attributes and Operations}
 	\begin{fancycolumns}
 		\begin{note}{\umluserguide:}
 			\mycite{When drawing a class, you don't have to show every attribute and every operation at once. In fact, in most cases, you can't (there are too many of them to put in one figure) and you probably shouldn't (only a subset of these attributes and operations are likely to be relevant to a specific view). For these reasons, you can elide a class, meaning that you can choose to show only some or none of a class's attributes and operations.}
@@ -135,7 +258,28 @@
 			\end{definition}
 		}
 		\nextcolumn
-		\posthandout{\picWhite[page=16,width=\linewidth,trim=225 20 20 40,clip]{printedslides/2021wt/design}}
+		\posthandout{%
+			\centering
+			\resizebox{\linewidth}{!}{%
+				\begin{tikzpicture}
+					\node[uml class] (customer) at (0,0) {Customer};
+					\node[uml class] (parcel) at (4,0) {Parcel};
+					\node[uml class] (event) at (8,0) {TrackingEvent};
+					\node[uml class] (batch) at (4,-2.5) {DeliveryBatch};
+					\draw[uml association] (customer) -- (parcel)
+						node[above, near start] {sender}
+						node[below, near start] {1}
+						node[above, near end] {parcels}
+						node[below, near end] {0..*};
+					\draw[uml composition] (parcel) -- (event)
+						node[below, near start] {1}
+						node[below, near end] {0..*};
+					\draw[uml aggregation] (batch) -- (parcel)
+						node[left, near start] {0..1}
+						node[left, near end] {0..*};
+				\end{tikzpicture}%
+			}%
+		}
 	\end{fancycolumns}
 \end{frame}
 
@@ -153,7 +297,37 @@
 			\end{definition}
 		}
 		\nextcolumn
-		\posthandout{\picWhite[page=18,width=\linewidth,trim=225 20 20 40,clip]{printedslides/2021wt/design}}
+		\posthandout{%
+			\centering
+			\resizebox{\linewidth}{!}{%
+				\begin{tikzpicture}
+					\node[uml class] (customer) at (-4,0) {Customer};
+					\node[uml class] (parcel) at (0,0) {\textit{Parcel}};
+					\node[uml class] (event) at (4,0) {TrackingEvent};
+					\node[uml class] (batch) at (0,2.5) {DeliveryBatch};
+					\node[uml class compartments, rectangle split parts=2] (trackable) at (4,2.5) {
+						\shortstack{$\langle\!\langle$interface$\rangle\!\rangle$\\Trackable}
+						\nodepart{second}
+						$+$ \textit{getStatus(): String}};
+					\node[uml class] (standard) at (-1.8,-2.5) {StandardParcel};
+					\node[uml class] (express) at (1.8,-2.5) {ExpressParcel};
+					\draw[uml association] (customer) -- (parcel)
+						node[above, near start] {sender}
+						node[below, near start] {1}
+						node[above, near end] {parcels}
+						node[below, near end] {0..*};
+					\draw[uml composition] (parcel) -- (event)
+						node[below, near start] {1}
+						node[below, near end] {0..*};
+					\draw[uml aggregation] (batch) -- (parcel)
+						node[left, near start] {0..1}
+						node[left, near end] {0..*};
+					\draw[uml generalization] (standard.north) |- ($(parcel.south)+(-.5,-.7)$) -- ($(parcel.south)+(-.5,0)$);
+					\draw[uml generalization] (express.north) |- ($(parcel.south)+(.5,-.7)$) -- ($(parcel.south)+(.5,0)$);
+					\draw[uml realization] (parcel.north east) -- (trackable.south west);
+				\end{tikzpicture}%
+			}%
+		}
 	\end{fancycolumns}
 \end{frame}
 

@@ -579,13 +579,19 @@
 				\item pipes transfer data unchanged from filter output to filter input
 			\end{itemize}
 		\end{definition}
-		\uncover<2->{
-			\begin{example}{Pipe Operator in UNIX}
-				\mycite{\texttt{ls -al | grep '2020' | grep -v 'Nov' | more}} searches files in a folder from the year 2020 except those from November and delivers the results in pages.
-			\end{example}
-		}
 		\nextcolumn%
-		\uncover<3->{\hfill\picDark[width=.8\textwidth]{architecture/pipe-and-filter}}%
+		\centering
+		\begin{tikzpicture}[node distance=10mm]
+			\node[uml action, minimum width=25mm] (parser) {Parser};
+			\node[uml action, minimum width=25mm, below=of parser] (generator) {Code Generator};
+			\node[uml action, minimum width=25mm, below=of generator] (optimizer) {Optimizer};
+			\node[uml initial, above=8mm of parser] (initial) {};
+			\node[uml final, below=8mm of optimizer] (final) {};
+			\draw[uml flow] (initial) -- node[right] {Source code} (parser);
+			\draw[uml flow] (parser) -- node[right] {AST} (generator);
+			\draw[uml flow] (generator) -- node[right] {Machine language} (optimizer);
+			\draw[uml flow] (optimizer) -- node[right, align=left] {Optimized\\machine language} (final);
+		\end{tikzpicture}
 	\end{fancycolumns}
 }
 

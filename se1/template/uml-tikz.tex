@@ -31,4 +31,40 @@
 		-{Straight Barb[length=2mm,width=2mm,line width=.4pt]}},
 	uml return message/.style={uml asynchronous message, dashed},
 	uml interaction frame/.style={rectangle, draw=foreground, inner sep=3mm},
+	uml class/.style={rectangle, draw=foreground, fill=background,
+		minimum width=20mm, minimum height=8mm, align=center, inner sep=2mm},
+	uml class compartments/.style={uml class, align=left, rectangle split, rectangle split parts=3,
+		rectangle split part align={center,left,left}},
+	uml association/.style={draw=foreground, semithick},
+	% Draw aggregation and composition from the whole to the part.
+	uml aggregation/.style={uml association, {Diamond[open,length=3mm,width=2mm]}-},
+	uml composition/.style={uml association, {Diamond[length=3mm,width=2mm]}-},
+	% Draw generalization and realization from the subclass to the parent.
+	uml generalization/.style={uml association, -{Triangle[open,length=3mm,width=3mm]}},
+	uml realization/.style={uml generalization, dashed},
+	uml component/.style={uml class, minimum width=24mm, minimum height=16mm,
+		inner xsep=4mm, inner ysep=4mm,
+		path picture={
+			\draw[draw=foreground, fill=background, line width=.35pt]
+				($(path picture bounding box.north east)+(-4.4mm,-1mm)$)
+				rectangle ($(path picture bounding box.north east)+(-1mm,-4.5mm)$);
+			\draw[draw=foreground, fill=background, line width=.35pt]
+				($(path picture bounding box.north east)+(-5.2mm,-1.6mm)$)
+				rectangle ($(path picture bounding box.north east)+(-3.8mm,-2.35mm)$)
+				($(path picture bounding box.north east)+(-5.2mm,-3.15mm)$)
+				rectangle ($(path picture bounding box.north east)+(-3.8mm,-3.9mm)$);
+		}},
+	uml port/.style={rectangle, draw=foreground, fill=background, inner sep=0pt, minimum size=2.5mm},
+	uml connector/.style={draw=foreground, semithick},
+	% Interface pictures are centered on the lollipop; the socket opens right.
+	pics/uml provided interface/.style={code={
+		\draw[uml connector, fill=background] (0,0) circle[radius=1.2mm];
+	}},
+	pics/uml required interface/.style={code={
+		\draw[uml connector] (0,2mm) arc[start angle=90,end angle=270,radius=2mm];
+	}},
+	pics/uml assembly/.style={code={
+		\pic[transform shape] {uml required interface};
+		\pic[transform shape] {uml provided interface};
+	}},
 }

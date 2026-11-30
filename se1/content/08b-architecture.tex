@@ -1,11 +1,6 @@
-\subsection{On the Role of Architecture}
-\begin{frame}{\insertsubsection}
-	\begin{fancycolumns}
-		\centering
-		\pic[height=60mm]{misc/ulm-muenster} % TODO remove and replace by other building?
-	\end{fancycolumns}
-\end{frame}
+\usetikzlibrary{decorations.pathreplacing}
 
+\subsection{On the Role of Architecture}
 \begin{frame}{Architecture Bridges the Gap}
 	\begin{fancycolumns}[columns=3,animation=none]
 		\uncover<4->{
@@ -37,8 +32,7 @@
 	\end{tikzpicture}
 \end{frame}
 
-\subsection{Recap: Process Models}
-\begin{frame}[10]{\insertsubsection}
+\begin{frame}[10]{Recap: Process Models}
 	\begin{fancycolumns}[widths={45}]
 		\diagramWaterfallModel
 		\nextcolumn
@@ -66,8 +60,7 @@
 
 \xkcdframe{2347}
 
-\subsection{3 Goals of Software Architecture}
-\begin{frame}{\insertsubsection\ \normalsize[\sommerville]}
+\begin{frame}{\insertsubsection{} -- 3 Goals\ \normalsize[\sommerville]}
 	\begin{fancycolumns}[columns=1] % hack to make mindmap visible in dark mode
 		\centering{\tikz[grow cyclic,
 			mindmap, every node/.style=concept,concept color=red!20!background,
@@ -82,8 +75,7 @@
 	\end{fancycolumns}
 \end{frame}
 
-\subsection{4 Views in Software Architecture}
-\begin{frame}{\insertsubsection\ \normalsize[\sommerville]}
+\begin{frame}{\insertsubsection{} -- 4 Views\ \normalsize[\sommerville]}
 	\begin{fancycolumns}[keep]
 		{\tikz[grow cyclic,
 			mindmap, every node/.style=concept,concept color=blue!20!background,
@@ -143,12 +135,41 @@
 			\end{itemize}
 		\end{definition}
 		\nextcolumn
-		\posthandout{\picWhite[page=24,width=\linewidth,trim=225 20 25 40,clip]{printedslides/2021wt/architecture}}
+		\posthandout{%
+			\centering
+			\resizebox{\linewidth}{!}{%
+				\begin{tikzpicture}[
+					architecture component/.style={uml component, minimum width=30mm,
+						minimum height=12mm, inner ysep=2mm}]
+					\node[architecture component] (layern) at (0,0) {Layer $n$};
+					\node[architecture component] (layer2) at (0,-3.4) {Layer 2};
+					\node[architecture component] (layer1) at (0,-5.1) {Layer 1};
+					\node at (0,-1.7) {$\vdots$};
+					\draw[uml connector] (layern.south) -- (0,-.75);
+					\pic[rotate=-90] at (0,-.95) {uml required interface};
+					\draw[uml connector] (0,-2.57) -- (layer2.north);
+					\pic at (0,-2.45) {uml provided interface};
+					\draw[uml connector] (layer2.south) -- (0,-4.05);
+					\draw[uml connector] (0,-4.37) -- (layer1.north);
+					\pic[rotate=-90] at (0,-4.25) {uml assembly};
+
+					\node[architecture component] (https) at (4,0) {HTTPS};
+					\node[architecture component] (tcp) at (4,-1.7) {TCP};
+					\node[architecture component] (ip) at (4,-3.4) {IP};
+					\node[architecture component] (ethernet) at (4,-5.1) {Ethernet};
+					\foreach \upper/\lower/\y in {https/tcp/-.85,tcp/ip/-2.55,ip/ethernet/-4.25} {
+						\coordinate (interface) at (4,\y);
+						\draw[uml connector] (\upper.south) -- ($(interface)+(0,2mm)$);
+						\draw[uml connector] ($(interface)+(0,-1.2mm)$) -- (\lower.north);
+						\pic[rotate=-90] at (interface) {uml assembly};
+					}
+				\end{tikzpicture}%
+			}%
+		}
 	\end{fancycolumns}
 \end{frame}
 
-\subsection{Client-Server Architecture}
-\begin{frame}{\insertsubsection\ \normalsize\deutsch{2-Schichten-Architektur}}
+\begin{frame}{Client-Server Architecture\ \normalsize\deutsch{2-Schichten-Architektur}}
 	\begin{fancycolumns}[animation=none]
 		\begin{definition}{Client-Server Architecture \mysource{\sommerville}}% TODO further literature needed?
 			\begin{itemize}
@@ -164,12 +185,34 @@
 			a browser uses a URL to connect to a server in the world wide web and receives an HTML page
 		\end{example}
 		\nextcolumn
-		\posthandout{\picWhite[page=25,width=\linewidth,trim=225 20 25 40,clip]{printedslides/2021wt/architecture}}
+		\posthandout{%
+			\centering
+			\resizebox{\linewidth}{!}{%
+				\begin{tikzpicture}[
+					architecture component/.style={uml component, minimum width=26mm,
+						minimum height=12mm, inner ysep=2mm, font=\large}]
+					\node[architecture component] (client) at (0,0) {Client};
+					\node[architecture component] (server) at (0,-3.6) {Server};
+					\coordinate (singleinterface) at (0,-1.8);
+					\draw[uml connector] (client.south) -- ($(singleinterface)+(0,2mm)$);
+					\draw[uml connector] ($(singleinterface)+(0,-1.2mm)$) -- (server.north);
+					\pic[rotate=-90] at (singleinterface) {uml assembly};
+
+					\node[architecture component] (client1) at (4,0) {Client 1};
+					\node[architecture component] (client2) at (7.2,-1.6) {Client 2};
+					\node[architecture component] (sharedserver) at (4,-3.6) {Server};
+					\coordinate (sharedinterface) at (4,-2.4);
+					\draw[uml connector] (client1.south) -- ($(sharedinterface)+(0,2mm)$);
+					\draw[uml connector] (client2.west) -- (4,-1.6);
+					\draw[uml connector] ($(sharedinterface)+(0,-1.2mm)$) -- (sharedserver.north);
+					\pic[rotate=-90] at (sharedinterface) {uml assembly};
+				\end{tikzpicture}%
+			}%
+		}
 	\end{fancycolumns}
 \end{frame}
 
-\subsection{3-Tier Architecture}
-\begin{frame}{\insertsubsection\ \normalsize\deutsch{3-Schichten-Architektur}}
+\begin{frame}{3-Tier Architecture\ \normalsize\deutsch{3-Schichten-Architektur}}
 	\begin{fancycolumns}[animation=none]
 		\begin{definition}{3-Tier Architecture}
 			\begin{itemize}
@@ -183,7 +226,30 @@
 			If you can use the application offline, then it is most likely a rich-client application.
 		\end{example}
 		\nextcolumn
-		\posthandout{\picWhite[page=26,width=\linewidth,trim=225 20 25 40,clip]{printedslides/2021wt/architecture}}
+		\posthandout{%
+			\centering
+			\resizebox{\linewidth}{!}{%
+				\begin{tikzpicture}[
+					architecture component/.style={uml component, minimum width=38mm,
+						minimum height=12mm, inner ysep=2mm}]
+					\node[architecture component] (presentation) at (0,0) {Presentation tier};
+					\node[architecture component] (logic) at (0,-1.8) {Logic tier};
+					\node[architecture component] (data) at (0,-3.6) {Data tier};
+					\foreach \upper/\lower/\y in {presentation/logic/-.9,logic/data/-2.7} {
+						\coordinate (interface) at (0,\y);
+						\draw[uml connector] (\upper.south) -- ($(interface)+(0,2mm)$);
+						\draw[uml connector] ($(interface)+(0,-1.2mm)$) -- (\lower.north);
+						\pic[rotate=-90] at (interface) {uml assembly};
+					}
+					\draw[uml connector, decorate, decoration={brace, amplitude=2mm}]
+						($(presentation.south west)+(-3mm,0)$) -- ($(presentation.north west)+(-3mm,0)$)
+						node[midway, left=3mm, align=center] {thin\\client};
+					\draw[uml connector, decorate, decoration={brace, amplitude=2mm}]
+						($(presentation.north east)+(3mm,0)$) -- ($(logic.south east)+(3mm,0)$)
+						node[midway, right=3mm, align=center] {rich\\client};
+				\end{tikzpicture}%
+			}%
+		}
 	\end{fancycolumns}
 \end{frame}
 
