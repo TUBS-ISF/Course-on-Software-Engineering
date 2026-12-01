@@ -66,6 +66,7 @@
 		}},
 	uml port/.style={rectangle, draw=foreground, fill=background, inner sep=0pt, minimum size=2.5mm},
 	uml connector/.style={draw=foreground, semithick},
+	uml delegation/.style={uml connector, -{Straight Barb[length=2mm,width=2mm,line width=.4pt]}},
 	% Interface pictures are centered on the lollipop; the socket opens right.
 	pics/uml provided interface/.style={code={
 		\draw[uml connector, fill=background] (0,0) circle[radius=1.2mm];

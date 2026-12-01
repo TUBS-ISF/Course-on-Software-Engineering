@@ -74,12 +74,16 @@
 					\node[uml component] (inner) at (4.8,-.35) {$\langle\!\langle$component$\rangle\!\rangle$\\Subcomponent};
 					\coordinate (portpos) at (.8,-.35);
 					\coordinate (interface) at (-.3,-.35);
-					\draw[uml connector] (interface) -- (portpos) -- (inner.west);
+					\coordinate (innerinterface) at (2.3,-.35);
+					\draw[uml connector] ($(interface)+(1.2mm,0)$) -- (portpos);
+					\draw[uml connector] ($(innerinterface)+(1.2mm,0)$) -- (inner.west);
 					\node[uml port] (port) at (portpos) {};
+					\draw[uml delegation] (port.east) -- ($(innerinterface)+(-1.2mm,0)$);
 					\pic at (interface) {uml provided interface};
+					\pic at (innerinterface) {uml provided interface};
 					\node (portlabel) at (-.3,.5) {port};
 					\draw[draw=foreground, thin] (portlabel.south) -- (port.north);
-					\node[below] at (2.1,-.35) {delegate};
+					\node[below] at (1.55,-.35) {$\langle\!\langle$delegate$\rangle\!\rangle$};
 					\node[below=3mm, align=center] at (interface) {provided\\interface};
 				\end{tikzpicture}%
 			}%
@@ -92,31 +96,41 @@
 		\centering
 		\resizebox{.96\linewidth}{!}{%
 			\begin{tikzpicture}
-				\node[uml component, minimum width=85mm, minimum height=32mm] (tracking) at (7,0) {};
-				\node[anchor=north, align=center] at (7,1.6) {$\langle\!\langle$component$\rangle\!\rangle$\\TrackingService};
+				\node[uml component, minimum width=110mm, minimum height=40mm] (tracking) at (8.25,0) {};
+				\node[anchor=north, align=center] at (8.25,2) {$\langle\!\langle$component$\rangle\!\rangle$\\TrackingService};
 				\node[uml component] (app) at (-.8,-.35) {$\langle\!\langle$component$\rangle\!\rangle$\\TrackingApp};
-				\node[uml component] (handler) at (4.7,-.35) {$\langle\!\langle$component$\rangle\!\rangle$\\TrackingHandler};
-				\node[uml component] (gateway) at (9.3,-.35) {$\langle\!\langle$component$\rangle\!\rangle$\\ScanGateway};
-				\node[uml component] (depot) at (14.8,-.35) {$\langle\!\langle$component$\rangle\!\rangle$\\DepotSystem};
+				\node[uml component] (handler) at (5.4,-.35) {$\langle\!\langle$component$\rangle\!\rangle$\\TrackingHandler};
+				\node[uml component] (gateway) at (10.9,-.35) {$\langle\!\langle$component$\rangle\!\rangle$\\ScanGateway};
+				\node[uml component] (depot) at (17.3,-.35) {$\langle\!\langle$component$\rangle\!\rangle$\\DepotSystem};
 				\coordinate (inputport) at (2.75,-.35);
-				\coordinate (outputport) at (11.25,-.35);
+				\coordinate (outputport) at (13.75,-.35);
 				\coordinate (trackingapi) at (1.55,-.35);
-				\coordinate (scanaccess) at (7,-.35);
-				\coordinate (scanapi) at (12.45,-.35);
+				\coordinate (handlerinterface) at (3.6,-.35);
+				\coordinate (scanaccess) at (8.25,-.35);
+				\coordinate (gatewayinterface) at (13,-.35);
+				\coordinate (scanapi) at (14.95,-.35);
 				\draw[uml connector] (app.east) -- ($(trackingapi)+(-2mm,0)$);
-				\draw[uml connector] ($(trackingapi)+(1.2mm,0)$) -- (inputport) -- (handler.west);
+				\draw[uml connector] ($(trackingapi)+(1.2mm,0)$) -- (inputport);
+				\draw[uml connector] ($(handlerinterface)+(1.2mm,0)$) -- (handler.west);
 				\draw[uml connector] (handler.east) -- ($(scanaccess)+(-2mm,0)$);
 				\draw[uml connector] (gateway.west) -- ($(scanaccess)+(1.2mm,0)$);
-				\draw[uml connector] (gateway.east) -- (outputport) -- ($(scanapi)+(-2mm,0)$);
+				\draw[uml connector] (gateway.east) -- ($(gatewayinterface)+(-2mm,0)$);
+				\draw[uml connector] (outputport) -- ($(scanapi)+(-2mm,0)$);
 				\draw[uml connector] (depot.west) -- ($(scanapi)+(1.2mm,0)$);
-				\node[uml port] at (inputport) {};
-				\node[uml port] at (outputport) {};
+				\node[uml port] (input) at (inputport) {};
+				\node[uml port] (output) at (outputport) {};
+				\draw[uml delegation] (input.east) -- ($(handlerinterface)+(-1.2mm,0)$);
+				\draw[uml delegation] (gatewayinterface) -- (output.west);
 				\pic at (trackingapi) {uml assembly};
+				\pic at (handlerinterface) {uml provided interface};
 				\pic at (scanaccess) {uml assembly};
+				\pic at (gatewayinterface) {uml required interface};
 				\pic at (scanapi) {uml assembly};
 				\node[above=5mm] at (trackingapi) {TrackingAPI};
 				\node[above=3mm] at (scanaccess) {ScanAccess};
 				\node[above=5mm] at (scanapi) {ScanAPI};
+				\node at (3.2,-1.45) {$\langle\!\langle$delegate$\rangle\!\rangle$};
+				\node at (13.4,-1.45) {$\langle\!\langle$delegate$\rangle\!\rangle$};
 			\end{tikzpicture}%
 		}%
 	}
