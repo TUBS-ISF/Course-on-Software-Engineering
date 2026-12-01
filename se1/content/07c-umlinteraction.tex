@@ -21,8 +21,8 @@
 					\draw[uml lifeline] (caller.south) -- (0,-6.5);
 					\draw[uml lifeline] (callee.south) -- (2.8,-6.5);
 					\draw[uml lifeline] (receiver.south) -- (5.6,-5);
-					\node[uml activation, minimum height=54mm] at (0,-3.1) {};
-					\node[uml activation, minimum height=52mm] at (2.8,-3.2) {};
+					\node[uml activation, anchor=north, minimum height=54mm] at (caller.south) {};
+					\node[uml activation, anchor=north, minimum height=46mm] at (2.8,-.9) {};
 					\node[uml activation, anchor=north, minimum height=30mm] at (5.6,-1.4) {};
 					\node[uml activation, minimum height=4mm] at (2.95,-2.75) {};
 					\draw[uml synchronous message] (.1,-.9) -- node[above] {sync call} (2.7,-.9);
