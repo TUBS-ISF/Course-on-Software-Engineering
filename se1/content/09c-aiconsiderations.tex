@@ -1,0 +1,132 @@
+\subsection{Disclaimer}
+
+\subsection{Impact on Software Engineering}
+
+\subsection{Reliability \& Honesty}
+
+\subsection{Legal Considerations}
+
+\begin{frame}
+    \frametitle{\insertsubsection{} -- Copyright}
+    \begin{fancycolumns}
+        \centering \textbf{Provider}
+        \begin{definition}{Text and Data Mining \mysource{\href{https://www.gesetze-im-internet.de/urhg/__44b.html}{§44b UrhG}}}
+            \begin{itemize}
+                \item Allows automated processing of lawfully accessible data
+                \item Generally also includes machine learning
+            \end{itemize}
+        \end{definition}
+        \begin{note}{Limitations}
+            \begin{itemize}
+                \item Opt-out (e.g., via \texttt{robots.txt})
+                \item Memorization of copyrighted content that allows replication in output
+            \end{itemize}
+        \end{note}
+        \begin{definition}{EU AI Act \mysource{\href{https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX\%3A32024R1689}{AI Act}}}
+            \begin{itemize}
+                \item Risk-based classification
+                \item Severity vs obligations of provider
+            \end{itemize}
+        \end{definition}
+        \nextcolumn
+        \centering \textbf{User}
+        \begin{definition}{}
+            Generated source code is generally not protected by copyright.
+        \end{definition}
+        \begin{definition}{Implications}
+            \begin{itemize}
+                \item No direct copyright violation even if training set contains copyright-protected code
+                \item Your software may not be protected if created with generative AI
+            \end{itemize}
+        \end{definition}
+        \begin{note}{}
+            Other/further restrictions based on use case.
+        \end{note}
+    \end{fancycolumns}
+\end{frame}
+
+\begin{frame}
+    \frametitle{\insertsubsection{} -- Confidentiality}
+    \begin{fancycolumns}
+        \begin{definition}{Personal Data \mysource{\href{https://eur-lex.europa.eu/eli/reg/2016/679/oj}{GPDR}}}
+            \begin{itemize}
+                \item Conform to GPDR regulations
+                \begin{itemize}
+                    \item Clarify in privacy policy
+                    \item Agreement with provider
+                    \item Data is processed in certified countries/companies
+                \end{itemize}
+                \item Sensible data requires explicit consent
+                \begin{itemize}
+                    \item Health data
+                    \item politics, religion
+                    \item ...
+                \end{itemize}
+            \end{itemize}
+        \end{definition}
+        \nextcolumn
+        \begin{definition}{Trade Secret \deutsch{Geschäftsgeheimnis}}
+            \begin{itemize}
+                \item Not generally known/accessible
+                \item Economic value
+                \item Reasonable secrecy measures 
+            \end{itemize}
+        \end{definition}
+        \begin{definition}{Business Data \mysource{\href{https://www.gesetze-im-internet.de/geschgehg/}{GeschGehG}}}
+            \begin{itemize}
+                \item Transferred trade secret may lose protected status
+                \item Not automatically unlawful
+                \item NDA violations may still result in compensation or imprisonment
+            \end{itemize}
+        \end{definition}
+    \end{fancycolumns}
+
+\end{frame}
+
+\subsection{Environmental Considerations}
+
+\begin{frame}
+    \frametitle{\insertsubsection{}}
+
+    \begin{fancycolumns}
+        \begin{definition}{Water Usage (GPT-3) \mysource{\href{https://dl.acm.org/doi/epdf/10.1145/3724499}{Li et al.}}}
+            \begin{itemize}
+                \item Training for GPT-3: 5.4 million liters
+                \item Request: 16 mL
+                \item Comparison: Home usage per day  $\approx$ 125L (only direct use of water!)
+            \end{itemize}
+        \end{definition} 
+        \begin{definition}{Energy Cons. (Flan, BLOOMz) \mysource{\href{https://dl.acm.org/doi/10.1145/3630106.3658542}{Luccioni et al.}}}
+            \begin{itemize}
+                \item Summarization: 0.049 kwH per 1,000 queries
+                \item Image generation: 2.9 kwH per 1,000 queries
+                \item Comparison
+                \begin{itemize}
+                    \item 0.3 kwH for 1,000 Google searches
+                    \item LED light bulb (10W): 0.24 kWh
+                \end{itemize}
+            \end{itemize}
+            
+        \end{definition}
+        \nextcolumn
+        \begin{definition}{CO$_2$ Consumption \mysource{\href{https://doi.org/10.1145/3604930.3605705}{Chien et al.}}}
+            \begin{itemize}
+                \item Training GPT-3: 512 ton CO$_2$ 
+                \item Inference in Chat-GPT: $\approx$ 12.8k ton CO$_2$ a year
+                \item Average German: $\approx 7-10 $ ton a year
+            \end{itemize}
+        \end{definition}
+		\centering\pic[width=0.7\linewidth]{seml/co2footprint.png}
+        \begin{note}{Handle with grain of salt}
+            \begin{itemize}
+                \item Estimations
+                \item Numbers on outdated and considerably "weaker" models than current ones
+            \end{itemize}
+            
+        \end{note}
+    \end{fancycolumns}
+    
+
+\end{frame}
+
+\subsection{Societal Implications}
