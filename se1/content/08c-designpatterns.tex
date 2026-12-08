@@ -104,3 +104,45 @@
 		\observer{width=\linewidth}
 	\end{fancycolumns}
 \end{frame}
+
+
+\begin{frame}{\insertsubsection: Example}
+	\centering
+	\resizebox{\linewidth}{!}{%
+		\begin{tikzpicture}
+			\node[uml class compartments, rectangle split parts=2] (subject) at (0,0) {
+				\shortstack{$\langle\!\langle$interface$\rangle\!\rangle$\\\textit{Subject}}
+				\nodepart{second}
+				\textit{$+$ addObserver(o: Observer)}\\
+				\textit{$+$ removeObserver(o: Observer)}\\
+				\textit{$+$ notifyObservers()}};
+			\node[uml class compartments, rectangle split parts=2] (observer) at (7,0) {
+				\shortstack{$\langle\!\langle$interface$\rangle\!\rangle$\\\textit{Observer}}
+				\nodepart{second}
+				\textit{$+$ update()}};
+			\node[uml class compartments] (parcel) at (0,-3.6) {ParcelTracker
+				\nodepart{second}
+				$-$ status: String\\
+				$-$ observers: List$\langle$Observer$\rangle$
+				\nodepart{third}
+				$+$ setStatus(s: String)\\
+				$+$ getStatus(): String};
+			\node[uml class compartments] (mail) at (4,-3.6) {EmailNotifier
+				\nodepart{second}
+				$-$ address: String
+				\nodepart{third}
+				$+$ update()};
+			\node[uml class compartments] (app) at (9.5,-3.6) {MobileApp
+				\nodepart{second}
+				$-$ deviceId: String
+				\nodepart{third}
+				$+$ update()};
+			\draw[uml association] (subject) -- (observer)
+				node[above, near start] {0..*}
+				node[above, near end] {observers};
+			\draw[uml realization] (parcel) -- (subject);
+			\draw[uml realization] (mail.north) -- ++(0,1) -| (observer.south);
+			\draw[uml realization] (app.north) -- ++(0,1) -| (observer.south);
+		\end{tikzpicture}%
+	}
+\end{frame}

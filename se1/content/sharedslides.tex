@@ -582,9 +582,9 @@
 		\nextcolumn%
 		\centering
 		\begin{tikzpicture}[node distance=10mm]
-			\node[uml action, minimum width=25mm] (parser) {Parser};
-			\node[uml action, minimum width=25mm, below=of parser] (generator) {Code Generator};
-			\node[uml action, minimum width=25mm, below=of generator] (optimizer) {Optimizer};
+			\node[uml action, minimum width=25mm] (parser) {Parse};
+			\node[uml action, minimum width=25mm, below=of parser] (generator) {Generate Code};
+			\node[uml action, minimum width=25mm, below=of generator] (optimizer) {Optimize};
 			\node[uml initial, above=8mm of parser] (initial) {};
 			\node[uml final, below=8mm of optimizer] (final) {};
 			\draw[uml flow] (initial) -- node[right] {Source code} (parser);

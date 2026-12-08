@@ -236,8 +236,9 @@
 						$+$ getName(): String};
 					\node[uml class compartments] (parcel) at (6.2,0) {Parcel
 						\nodepart{second}
-						$-$ trackingId: String\\
-						\underline{$-$ createdCount: Integer}
+						$\#$ trackingId: String\\
+						\underline{$-$ createdCount: Integer}\\
+						\raisebox{-0.9ex}{\~{}} MAX\_WEIGHT : int
 						\nodepart{third}
 						$+$ getStatus(): String\\
 						\underline{$+$ getCreatedCount(): Integer}};
@@ -263,15 +264,30 @@
 \subsection{Aggregation and Composition of Classes}
 \begin{frame}{\insertsubsection}
 	\begin{fancycolumns}[animation=none]
-		\begin{definition}{{Aggregation \mysource{adapted from \umluserguide}}}
+		\begin{definition}{{Aggregation \tikz[baseline=-0.5ex]{\draw[uml aggregation] (0,0) -- (0.5,0);} \mysource{adapted from \umluserguide}}}
 			\emph{Aggregation} is a special association in which one class represents a larger thing (the whole), which consists of smaller things (the parts) (i.e., has-a relationship). In contrast, a plain association between two classes represents a structural relationship between peers, meaning that both classes are conceptually at the same level.
 		\end{definition}
 		\uncover<2->{
-			\begin{definition}{{Composition \mysource{\umluserguide}}}
+			\begin{definition}{{Composition \tikz[baseline=-0.5ex]{\draw[uml composition] (0,0) -- (0.5,0);} \mysource{\umluserguide}}}
 				\mycite{\emph{Composition} is a form of aggregation, with strong ownership and coincident lifetime as part of the whole. Parts with non-fixed multiplicity may be created after the composite itself, but once created they live and die with it. Such parts can also be explicitly removed before the death of the composite.}
 			\end{definition}
 		}
 		\nextcolumn
+		\centering
+		\begin{tikzpicture}
+			\node[uml class] (container) at (0,0) {Container};
+			\node[uml class] (item) at (4,0) {Item};
+			\draw[uml aggregation] (container) -- node[midway, above] {aggregation} (item);			
+		\end{tikzpicture}
+
+		\begin{tikzpicture}
+			\node[uml class] (house) at (0,0) {House};
+			\node[uml class] (room) at (4,0) {Room};
+			\draw[uml composition] (house) -- node[midway, above] {composition} (room);			
+		\end{tikzpicture}
+		
+		\vspace{1cm}
+
 		\posthandout{%
 			\centering
 			\resizebox{\linewidth}{!}{%
@@ -297,7 +313,7 @@
 	\end{fancycolumns}
 \end{frame}
 
-\widexkcdframe{2309}
+% \widexkcdframe{2309}
 
 \subsection{Inheritance Relationships}
 \begin{frame}{\insertsubsection}
