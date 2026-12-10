@@ -6,7 +6,139 @@
 	\end{fancycolumns}
 \end{frame}
 
-\subsection{Requirement Elicitation}
+\subsection{AI for Requirements Engineering}
+
+\begin{frame}{\insertsubsection{} -- A Brief History}
+	\begin{fancycolumns}
+		\centering \textbf{Before 2023}
+		\begin{definition}{Scope \mysource{\href{https://ieeexplore.ieee.org/document/9582365}{Zamani et al.}}}
+			\begin{itemize}
+				\item Classical approaches from machine learning and natural language processing
+				\begin{itemize}
+					\item Decision trees
+					\item Regression
+					\item Neural networks
+				\end{itemize}
+				\item Mostly used for extraction and classification of requirements
+			\end{itemize}
+		\end{definition}
+		\begin{note}{Limited practical adoption \mysource{\href{https://dl.acm.org/doi/10.1145/3444689}{Zhao et al.}}}
+			\begin{itemize}
+				\item Training on small, domain-specific data sets
+				\item Only 16\% of companies used automated techniques for requirement analysis (2016)
+				\item AI approaches were mostly limited to research
+			\end{itemize}
+		\end{note}
+		\nextcolumn
+		\centering \textbf{Today}
+		\begin{definition}{Scope \mysource{\href{https://ieeexplore.ieee.org/document/11334618}{Rani et al.}}}
+			\begin{itemize}
+				\item General-purpose LLMs are used in all steps of requirements engineering
+				\begin{itemize}
+					\item Elicitation
+					\item Extraction and classification
+					\item Generation
+					\item Analysis
+				\end{itemize}
+			\end{itemize}
+		\end{definition}
+		\begin{example}{Widespread practical adoption \mysource{\href{https://ieeexplore.ieee.org/document/11334618}{Rani et al.}}}
+			\begin{itemize}
+				\item 58\% of practitioners use AI for requirements engineering
+				\item Human-AI Collaboration (HAIC) instead of fully-human or fully-autonomous approaches
+				\item Most common: AI generation with human oversight
+			\end{itemize}
+		\end{example}
+	\end{fancycolumns}
+\end{frame}
+
+\begin{frame}{\insertsubsection{} -- Example Applications \mytitlesource{\href{https://link.springer.com/article/10.1007/s00766-026-00477-6}{Breaux \& Singhal}}}
+	\begin{fancycolumns}
+		\begin{definition}{Elicitation}
+			\begin{itemize}
+				\item AI-driven interviews
+				\item Interview script generation
+				\item Recommendation of follow-up questions
+				\item Inquiry planning
+				\item \dots
+			\end{itemize}
+		\end{definition}
+		\begin{definition}{Extraction and Classification}
+			\begin{itemize}
+				\item \dots from authoritative documents
+				\item \dots from user reviews
+				\item \dots from issue trackers
+				\item \dots from online communities
+				\item \dots
+			\end{itemize}
+		\end{definition}
+		\nextcolumn
+		\begin{definition}{Generation}
+			\begin{itemize}
+				\item User stories
+				\item Domain models
+				\item Formal specifications
+				\item High- and low-level goals
+				\item \dots
+			\end{itemize}
+		\end{definition}
+		\begin{definition}{Analysis}
+			\begin{itemize}
+				\item Ambiguity detection and resolution
+				\item Incompleteness and consistency
+				\item Incompatibility and conflicts
+				\item Satisfaction checking
+				\item \dots
+			\end{itemize}
+		\end{definition}
+	\end{fancycolumns}
+\end{frame}
+
+\begin{frame}{\insertsubsection{} -- (Current) Strengths and Limitations \mytitlesource{\href{https://doi.org/10.1002/spe.70029}{Cheng et al.}} \mytitlesource{\href{https://ieeexplore.ieee.org/document/11334618}{Rani et al.}} \mytitlesource{\href{https://link.springer.com/article/10.1007/s00766-026-00477-6}{Breaux \& Singhal}}}
+	\begin{fancycolumns}
+		\begin{example}{Strengths}
+			\begin{itemize}
+				\item Efficiency
+				\begin{itemize}
+					\item Rapid processing of large amounts of data
+					\item Reduction of repetitive manual effort
+				\end{itemize}
+				\item Complementary usage
+				\begin{itemize}
+					\item Identification of patterns and relationships overlooked by humans
+					\item Simulation of alternative perspectives
+				\end{itemize}
+				\item Accessibility and adaptability
+				\begin{itemize}
+					\item Support for multilingual communication
+					\item Broad applicability across natural language tasks
+				\end{itemize}
+
+			\end{itemize}
+		\end{example}
+
+		\nextcolumn
+		\begin{note}{Limitations}
+			\begin{itemize}
+				\item Reliability 
+				\begin{itemize}
+					\item LLMs can have hallucinations
+					\item Results have limited reproducibility and interpretability
+				\end{itemize}
+				\item Tacit knowledge (unexpressed relevant information)
+				\begin{itemize}
+					\item LLMs often generate factual inaccuracies on topics covering tacit knowledge
+				\end{itemize}
+				\item Stakeholder engagement
+				\begin{itemize}
+					\item AI cannot replicate interpersonal skills and relationship-building
+					\item Unsuitable when clients are uncertain about their needs
+				\end{itemize}
+			\end{itemize}
+		\end{note}
+	\end{fancycolumns}
+\end{frame}
+
 
 \subsection{Realizing Requirements -- System Design}
 
