@@ -242,6 +242,113 @@
 
 \subsection{Realizing Requirements -- System Design}
 
+\begin{frame}{\insertsubsection{}}
+	\begin{fancycolumns}
+		\begin{definition}{Classical AI for Software Architecture \mysource{\href{https://dl.acm.org/doi/10.1145/3828546}{Bucaioni et al.}}}
+			\begin{itemize}
+				\item System design is predominantly manual and experience-driven
+				\item Classical AI examples from research
+				\begin{itemize}
+					\item Natural language processing for deriving responsibilities of components
+					\item Graph analysis and clustering for automatic microservice decomposition
+					\item Supervised learning for capturing architectural preferences of decision makers
+				\end{itemize}
+			\end{itemize}
+		\end{definition}
+		\nextcolumn
+		\begin{example}{LLMs for Model-driven Engineering \mysource{\href{https://doi.org/10.1007/s10664-026-10921-4}{Zhang et al.}}}
+			\begin{itemize}
+				\item Using LLMs for model-driven approaches is becoming increasingly popular
+				\item Most research focuses on model generation
+			\end{itemize}
+			\centering\pic[width=\columnwidth]{ml/llms4mbe}
+		\end{example}
+	\end{fancycolumns}
+\end{frame}
+
+\begin{frame}{\insertsubsection{} -- LLM-Based Model Generation
+		\mytitlesource{\href{https://doi.org/10.1007/s10270-026-01427-0}{Calamo et al.}}}
+	\begin{definition}{Approach}
+		\begin{itemize}
+			\item Exploit textual representations of graphical models
+			(e.g., \href{https://plantuml.com/}{PlantUML})
+			\item LLM generates the textual model
+			\item Developer renders model using conventional tools
+		\end{itemize}
+	\end{definition}
+	\begin{example}{Generation of a UML Class Diagram}
+		\noindent
+		\parbox[c]{0.08\linewidth}{\centering\Large\faUser}
+		\hfill
+		\parbox[c]{0.85\linewidth}{
+			\raggedright
+			\enquote{Generate a class diagram in PlantUML.
+				Students may register for multiple courses.
+				Each registration belongs to exactly one student and
+				one course and records its date.}
+		}
+		
+		\medskip
+		
+		\noindent
+		\parbox[c]{0.08\linewidth}{\centering\Large\faRobot}
+		\hfill
+		\parbox[c]{0.85\linewidth}{
+			\parbox[c]{0.55\linewidth}{
+				\small\ttfamily
+				@startuml\\
+				class Student\\
+				class Course\\
+				class Registration \{\\
+				\hspace*{1em}date : Date\\
+				\}\\
+				Student "1" -- "0..*" Registration\\
+				Course "1" -- "0..*" Registration\\
+				@enduml
+			}
+			\hfill
+			\parbox[c]{0.40\linewidth}{
+				\centering
+				\pic[width=.7\linewidth]{ml/plantuml-example}
+			}
+		}
+	\end{example}
+\end{frame}
+
+\begin{frame}{\insertsubsection{} -- Human--AI Collaborative Architecting
+		\mytitlesource{\href{https://dl.acm.org/doi/10.1145/3828546}{Bucaioni et al.}}}
+	\begin{fancycolumns}
+		\begin{definition}{AI as Chief Analyst}
+			\begin{center}
+				{\Huge\faRobot}\\[0.5em]
+				\textbf{What and how?}
+			\end{center}
+			\begin{itemize}
+				\item Process architectural information
+				\item Provide data-driven evidence
+				\item Explore alternative design solutions
+				\item Simulate alternative scenarios
+				\item Assess risks and trade-offs
+			\end{itemize}
+		\end{definition}
+		\nextcolumn
+		\begin{definition}{Human as Chief Strategist}
+			\begin{center}
+				{\Huge\faUser}\\[0.5em]
+				\textbf{Why?}
+			\end{center}
+			\begin{itemize}
+				\item Incorporate domain expertise
+				\item Consider business objectives
+				\item Account for organizational context
+				\item Prioritize long-term goals
+				\item Make and justify design decisions
+			\end{itemize}
+		\end{definition}
+	\end{fancycolumns}
+\end{frame}
+
+
 \subsection{Realizing Requirements -- Code Generation}
 
 \subsection{Testing}
