@@ -1,14 +1,130 @@
 \subsection{Disclaimer}
 
-\subsection{Impact on Software Engineering}
+\begin{frame}
+    \frametitle{\insertsubsection{}}
+    \begin{note}{}
+        Usage of generative AI is rapidly evolving. Information may be quickly outdated.
+    \end{note}
 
-\subsection{Reliability \& Honesty}
+    \begin{note}{}
+        This is mostly a scientific view. Even articles focusing on the industrial practices may not capture recent trends.
+    \end{note}
+\end{frame}
+
+\subsection{Impact on Software Developers}
+
+\begin{frame}
+    \frametitle{\insertsubsection{} \mytitlesource{\href{https://doi.org/10.1007/s10664-026-10917-0}{Tabarsi et al.}}}
+    \begin{fancycolumns}[t]
+        \centering\textbf{Tasks}
+        \begin{definition}{Generation to Evaluation}
+            \begin{itemize}
+                \item Fundamentals instead of coding
+                \item High-level view
+                \item Design decisions over manual programming
+                \item Evaluate and verify solution proposals
+            \end{itemize}
+        \end{definition}
+        \begin{definition}{Fundamental SE Tasks}
+            \begin{itemize}
+                \item Software architecture
+                \item System design
+                \item Data structures, algorithms, ...
+            \end{itemize}
+
+            \textit{"These fundamentals are not threatened by LLMs; they are essential for using LLMs effectively. [...] Students need robust conceptual understanding to serve as critical evaluators of generated code."}
+        \end{definition}
+        \nextcolumn
+        \centering\textbf{Organizational}
+        \begin{definition}{Job Market}
+            \begin{itemize}
+                \item Reduction of developers in certain roles
+                \item Replacement of junior developers?
+            \end{itemize}
+        \end{definition}
+        \begin{definition}{Learning}
+            \begin{itemize}
+                \item General: Shift to understanding fundamentals
+                \item AI can support learning
+                \begin{itemize}
+                    \item Immediate feedback
+                    \item Personalized teaching
+                    \item Best practices
+                \end{itemize}
+            \end{itemize}
+        \end{definition}
+    \end{fancycolumns}
+\end{frame}
+
+\subsection{Honesty}
+
+\begin{frame}
+    \frametitle{\insertsubsection{} -- Relevant Concepts \mytitlesource{\href{https://arxiv.org/pdf/2409.18786}{LLM Honesty}}}
+
+    \begin{fancycolumns}
+        \begin{definition}{Idea of LLM Honesty}
+            \begin{itemize}
+                \item Accurate information
+                \item Expressing uncertainty
+                \item Awareness of own knowledge
+            \end{itemize}
+            Current models still often face considerable dishonest beheaviors.
+        \end{definition}
+        \begin{definition}{Self-Knowledge}
+            \begin{itemize}
+                \item Originally from philosophy: understanding own state of mind
+                \item Ability to recognize what is known and not known
+                \item LLMs ability to explicitly state "I don't know" or providing confidence/uncertainty
+            \end{itemize}
+        \end{definition}
+        \nextcolumn
+        \begin{definition}{Self-Expression}
+            \begin{itemize}
+                \item Ability to express knowledge faithfully
+                \item Knowledge = parametric knowledge from training or in-context knowledge
+                \item Lack of self-expression can lead to hallucinations even if knowledge is available
+            \end{itemize}
+        \end{definition}
+    \end{fancycolumns}
+\end{frame}
+
+\begin{frame}
+    \frametitle{Improving Self-Knowledge \mytitlesource{\href{https://arxiv.org/pdf/2409.18786}{LLM Honesty}}}
+
+    \begin{fancycolumns}
+        \begin{definition}{Strategies on Provider Side}
+            \begin{itemize}
+                \item Predictive probability: Provide probability of response (problem: lexical confidence vs semantic confidence)
+                \item Reward correct "I don't know" in supervised learning
+                \item Probing network: Check frozen subparts to see if LLM actually knows result
+            \end{itemize}
+        \end{definition}
+        \nextcolumn
+        \begin{definition}{Prompting-based Strategies}
+            \begin{itemize}
+                \item P(True)
+                \begin{itemize}
+                    \item Feed output back to LLM asking if response is True or False $\rightarrow$ probability of true = confidence
+                \end{itemize}
+                \item Prompt Instructions 
+                \begin{itemize}
+                    \item Encourage Honesty: Clearly state that "I don't know" is an appropriate answer in prompt
+                    \item Top-K: Provide K best guesses with probability of correctness (1-step or 2-step)
+                    \item Linguistic probability: Describe likelihood with following expressions \{Almost certain, ... Almost no chance\}
+                    \item Multi-Step K: Break down problem into K steps and evaluate reasoning and confidence for each
+                \end{itemize}
+            \end{itemize}
+        \end{definition}
+    \end{fancycolumns}
+\end{frame}
+
+
 
 \subsection{Legal Considerations}
 
 \begin{frame}
     \frametitle{\insertsubsection{} -- Copyright}
-    \begin{fancycolumns}
+    \begin{fancycolumns}[t]
         \centering \textbf{Provider}
         \begin{definition}{Text and Data Mining \mysource{\href{https://www.gesetze-im-internet.de/urhg/__44b.html}{§44b UrhG}}}
             \begin{itemize}
@@ -130,3 +246,42 @@
 \end{frame}
 
 \subsection{Societal Implications}
+
+\begin{frame}
+    \frametitle{\insertsubsection{} \mytitlesource{\href{https://link.springer.com/content/pdf/10.1007/s43681-024-00435-4.pdf}{}}}
+
+    \begin{fancycolumns}[t]
+        \begin{definition}{Education}
+            \begin{itemize}
+                \item[+] Personalized Learning
+                \item[+] Swift access to knowledge 
+                \item[+] Simplifying complex concepts 
+                \item[-] Reduced engagement with teachers and content
+                \item[-] Plagiarism  
+            \end{itemize}
+        \end{definition}
+        \begin{definition}{Job Market}
+            \begin{itemize}
+                \item[+] Continuous availability (e.g., customer service)
+                \item[+] Text processing / generation
+                \item[-] Many (previously evergreen) jobs at risk
+                \item[-] Potential skill gap    
+            \end{itemize}
+        \end{definition}
+        \nextcolumn
+        \begin{definition}{Social Isolation}
+            \begin{itemize}
+                \item[-] Potentially unhealthy reduction of human interaction
+                \item[-] Reliance on / addiction to generative AI 
+            \end{itemize}
+        \end{definition}
+        \begin{definition}{Discrimination/Bias}
+            \begin{itemize}
+                \item[-] Potential underpresentation of certain groups
+                \item[-] Prejudices from training data may be reproduced 
+            \end{itemize}
+        \end{definition}
+    \end{fancycolumns}
+    
+
+\end{frame}
