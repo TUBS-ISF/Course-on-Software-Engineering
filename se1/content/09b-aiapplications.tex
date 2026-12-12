@@ -6,9 +6,348 @@
 	\end{fancycolumns}
 \end{frame}
 
-\subsection{Requirement Elicitation}
+\subsection{AI for Requirements Engineering}
+
+\begin{frame}{\insertsubsection{} -- A Brief History}
+	\begin{fancycolumns}
+		\centering \textbf{Before 2023}
+		\begin{definition}{Scope \mysource{\href{https://ieeexplore.ieee.org/document/9582365}{Zamani et al.}}}
+			\begin{itemize}
+				\item Classical approaches from machine learning and natural language processing
+				\begin{itemize}
+					\item Decision trees
+					\item Regression
+					\item Neural networks
+				\end{itemize}
+				\item Mostly used for extraction and classification of requirements
+			\end{itemize}
+		\end{definition}
+		\begin{note}{Limited practical adoption \mysource{\href{https://dl.acm.org/doi/10.1145/3444689}{Zhao et al.}}}
+			\begin{itemize}
+				\item Training on small, domain-specific data sets
+				\item Only 16\% of companies used automated techniques for requirement analysis (2016)
+				\item AI approaches were mostly limited to research
+			\end{itemize}
+		\end{note}
+		\nextcolumn
+		\centering \textbf{Today}
+		\begin{definition}{Scope \mysource{\href{https://ieeexplore.ieee.org/document/11334618}{Rani et al.}}}
+			\begin{itemize}
+				\item General-purpose LLMs are used in all steps of requirements engineering
+				\begin{itemize}
+					\item Elicitation
+					\item Extraction and classification
+					\item Generation
+					\item Analysis
+				\end{itemize}
+			\end{itemize}
+		\end{definition}
+		\begin{example}{Widespread practical adoption \mysource{\href{https://ieeexplore.ieee.org/document/11334618}{Rani et al.}}}
+			\begin{itemize}
+				\item 58\% of practitioners use AI for requirements engineering (2025)
+				\item Human-AI Collaboration (HAIC) instead of fully-human or fully-autonomous approaches
+				\item Most common: AI generation with human oversight
+			\end{itemize}
+		\end{example}
+	\end{fancycolumns}
+\end{frame}
+
+\begin{frame}{\insertsubsection{} -- Example Applications \mytitlesource{\href{https://link.springer.com/article/10.1007/s00766-026-00477-6}{Breaux \& Singhal}}}
+	\begin{fancycolumns}
+		\begin{definition}{Elicitation}
+			\begin{itemize}
+				\item AI-driven interviews
+				\item Interview script generation
+				\item Recommendation of follow-up questions
+				\item Inquiry planning
+				\item \dots
+			\end{itemize}
+		\end{definition}
+			\begin{example}{Example: Follow-up Questions}
+				\noindent
+				\parbox[c]{0.08\linewidth}{\centering\Large\faUser}
+				\hfill
+				\parbox[c]{0.85\linewidth}{
+					\raggedright
+					\enquote{Students should be able to register for courses online.}
+				}
+				
+				\medskip
+				
+				\noindent
+				\parbox[c]{0.08\linewidth}{\centering\Large\faRobot}
+				\hfill
+				\parbox[c]{0.85\linewidth}{
+					\raggedright
+					\textbullet\ \textit{What happens if a course is full?}\\
+					\textbullet\ \textit{Can students cancel their registrations?}\\
+					\textbullet\ \textit{Are there prerequisites for registration?}
+				}
+			\end{example}
+		\nextcolumn
+		\begin{definition}{Extraction and Classification}
+			\begin{itemize}
+				\item \dots from authoritative documents
+				\item \dots from user reviews
+				\item \dots from issue trackers
+				\item \dots from online communities
+				\item \dots
+			\end{itemize}
+		\end{definition}
+		\begin{example}{Example: Extraction from User Reviews}
+			\noindent
+			\parbox[c]{0.08\linewidth}{\centering\Large\faUser}
+			\hfill
+			\parbox[c]{0.85\linewidth}{
+				
+				\enquote{I don't like having to refresh the page to know when registration opens} \small\faStar\faStar\faStar\faStar[regular]\faStar[regular]
+			}
+			
+			\medskip
+			
+			\noindent
+			\parbox[c]{0.08\linewidth}{\centering\Large\faRobot}
+			\hfill
+			\parbox[c]{0.85\linewidth}{
+%				\raggedright
+				\textbf{Classification:} Feature request
+				
+				\textbf{Suggested requirement:} Notify interested
+				students when registration opens.
+			}
+		\end{example}
+	\end{fancycolumns}
+\end{frame}
+
+
+\begin{frame}{\insertsubsection{} -- Example Applications \mytitlesource{\href{https://link.springer.com/article/10.1007/s00766-026-00477-6}{Breaux \& Singhal}}}
+	\begin{fancycolumns}
+		\begin{definition}{Generation}
+			\begin{itemize}
+				\item User stories
+				\item Domain models
+				\item Formal specifications
+				\item High- and low-level goals
+				\item \dots
+			\end{itemize}
+		\end{definition}
+		\begin{example}{Example: Generation of User Stories}
+			\noindent
+			\parbox[c]{0.08\linewidth}{\centering\Large\faUser}
+			\hfill
+			\parbox[c]{0.85\linewidth}{
+				\raggedright
+				\enquote{Students should be able to join a waiting list
+					for full courses and receive availability notifications.}
+			}
+			
+			\medskip
+			
+			\noindent
+			\parbox[c]{0.08\linewidth}{\centering\Large\faRobot}
+			\hfill
+			\parbox[c]{0.85\linewidth}{
+				\raggedright
+				\textbf{As a} student,
+				
+				\textbf{I want to} join a waiting list for a full course,
+				
+				\textbf{so that} I can be notified when a place becomes available.
+			}
+		\end{example}
+		\nextcolumn
+		\begin{definition}{Analysis}
+			\begin{itemize}
+				\item Ambiguity detection and resolution
+				\item Incompleteness and consistency
+				\item Incompatibility and conflicts
+				\item Satisfaction checking
+				\item \dots
+			\end{itemize}
+		\end{definition}
+		\begin{example}{Example: Conflict Detection}
+			\noindent
+			\parbox[c]{0.08\linewidth}{\centering\Large\faUser}
+			\hfill
+			\parbox[c]{0.85\linewidth}{
+				\raggedright
+				\textbf{R1:} Students shall be able to cancel course
+				registrations at any time.
+				
+				\textbf{R2:} Course registrations must not be
+				cancelled after the registration deadline.
+			}
+			
+			\medskip
+			
+			\noindent
+			\parbox[c]{0.08\linewidth}{\centering\Large\faRobot}
+			\hfill
+			\parbox[c]{0.85\linewidth}{
+%				\raggedright
+				\textbf{Conflict:} R1 permits cancellations after
+				the deadline, whereas R2 prohibits them.
+				
+%				\textbf{Clarification:} Should there be exceptions for late cancellations?
+			}
+		\end{example}
+	\end{fancycolumns}
+\end{frame}
+
+\begin{frame}{\insertsubsection{} -- (Current) Strengths and Limitations \mytitlesource{\href{https://doi.org/10.1002/spe.70029}{Cheng et al.}} \mytitlesource{\href{https://ieeexplore.ieee.org/document/11334618}{Rani et al.}} \mytitlesource{\href{https://link.springer.com/article/10.1007/s00766-026-00477-6}{Breaux \& Singhal}}}
+	\begin{fancycolumns}
+		\begin{example}{Strengths}
+			\begin{itemize}
+				\item Efficiency
+				\begin{itemize}
+					\item Rapid processing of large amounts of data
+					\item Reduction of repetitive manual effort
+				\end{itemize}
+				\item Complementary usage
+				\begin{itemize}
+					\item Identification of patterns and relationships overlooked by humans
+					\item Simulation of alternative perspectives
+				\end{itemize}
+				\item Accessibility and adaptability
+				\begin{itemize}
+					\item Support for multilingual communication
+					\item Broad applicability across natural language tasks
+				\end{itemize}
+
+			\end{itemize}
+		\end{example}
+
+		\nextcolumn
+		\begin{note}{Limitations}
+			\begin{itemize}
+				\item Reliability 
+				\begin{itemize}
+					\item LLMs can have hallucinations
+					\item Results have limited reproducibility and interpretability
+				\end{itemize}
+				\item Tacit knowledge (unexpressed relevant information)
+				\begin{itemize}
+					\item LLMs often generate factual inaccuracies on topics covering tacit knowledge
+				\end{itemize}
+				\item Stakeholder engagement
+				\begin{itemize}
+					\item AI cannot replicate interpersonal skills and relationship-building
+					\item Unsuitable when clients are uncertain about their needs
+				\end{itemize}
+			\end{itemize}
+		\end{note}
+	\end{fancycolumns}
+\end{frame}
+
 
 \subsection{Realizing Requirements -- System Design}
+
+\begin{frame}{\insertsubsection{}}
+	\begin{fancycolumns}
+		\begin{definition}{Classical AI for Software Architecture \mysource{\href{https://dl.acm.org/doi/10.1145/3828546}{Bucaioni et al.}}}
+			\begin{itemize}
+				\item System design is predominantly manual and experience-driven
+				\item Classical AI examples from research
+				\begin{itemize}
+					\item Natural language processing for deriving responsibilities of components
+					\item Graph analysis and clustering for automatic microservice decomposition
+					\item Supervised learning for capturing architectural preferences of decision makers
+				\end{itemize}
+			\end{itemize}
+		\end{definition}
+		\nextcolumn
+		\begin{example}{LLMs for Model-driven Engineering \mysource{\href{https://doi.org/10.1007/s10664-026-10921-4}{Zhang et al.}}}
+			\begin{itemize}
+				\item Using LLMs for model-driven approaches is becoming increasingly popular
+				\item Most research focuses on model generation
+			\end{itemize}
+			\centering\pic[width=\columnwidth]{ml/llms4mbe}
+		\end{example}
+	\end{fancycolumns}
+\end{frame}
+
+\begin{frame}{\insertsubsection{} -- LLM-Based Model Generation
+		\mytitlesource{\href{https://doi.org/10.1007/s10270-026-01427-0}{Calamo et al.}}}
+	\begin{definition}{Approach}
+		\begin{itemize}
+			\item Exploit textual representations of graphical models
+			(e.g., \href{https://plantuml.com/}{PlantUML})
+			\item LLM generates the textual model
+			\item Developer renders model using conventional tools
+		\end{itemize}
+	\end{definition}
+	\begin{example}{Generation of a UML Class Diagram}
+		\noindent
+		\parbox[c]{0.08\linewidth}{\centering\Large\faUser}
+		\hfill
+		\parbox[c]{0.85\linewidth}{
+			\raggedright
+			\enquote{Generate a class diagram in PlantUML.
+				Students may register for multiple courses.
+				Each registration belongs to exactly one student and
+				one course and records its date.}
+		}
+		
+		\medskip
+		
+		\noindent
+		\parbox[c]{0.08\linewidth}{\centering\Large\faRobot}
+		\hfill
+		\parbox[c]{0.85\linewidth}{
+			\parbox[c]{0.55\linewidth}{
+				\small\ttfamily
+				@startuml\\
+				class Student\\
+				class Course\\
+				class Registration \{\\
+				\hspace*{1em}date : Date\\
+				\}\\
+				Student "1" -- "0..*" Registration\\
+				Course "1" -- "0..*" Registration\\
+				@enduml
+			}
+			\hfill
+			\parbox[c]{0.40\linewidth}{
+				\centering
+				\pic[width=.7\linewidth]{ml/plantuml-example}
+			}
+		}
+	\end{example}
+\end{frame}
+
+\begin{frame}{\insertsubsection{} -- Human--AI Collaborative Architecting
+		\mytitlesource{\href{https://dl.acm.org/doi/10.1145/3828546}{Bucaioni et al.}}}
+	\begin{fancycolumns}
+		\begin{definition}{AI as Chief Analyst}
+			\begin{center}
+				{\Huge\faRobot}\\[0.5em]
+				\textbf{What and how?}
+			\end{center}
+			\begin{itemize}
+				\item Process architectural information
+				\item Provide data-driven evidence
+				\item Explore alternative design solutions
+				\item Simulate alternative scenarios
+				\item Assess risks and trade-offs
+			\end{itemize}
+		\end{definition}
+		\nextcolumn
+		\begin{definition}{Human as Chief Strategist}
+			\begin{center}
+				{\Huge\faUser}\\[0.5em]
+				\textbf{Why?}
+			\end{center}
+			\begin{itemize}
+				\item Incorporate domain expertise
+				\item Consider business objectives
+				\item Account for organizational context
+				\item Prioritize long-term goals
+				\item Make and justify design decisions
+			\end{itemize}
+		\end{definition}
+	\end{fancycolumns}
+\end{frame}
+
 
 \subsection{Realizing Requirements -- Code Generation}
 
