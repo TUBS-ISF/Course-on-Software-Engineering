@@ -425,5 +425,130 @@
 
 \subsection{Testing}
 
+\begin{frame}{\insertsubsection{} \mytitlesource{\href{https://www.springerprofessional.de/en/optimising-the-software-development-process-with-artificial-inte/25823490}{Romero et al.}}}
+	\begin{fancycolumns}
+		\begin{definition}{Use cases of AI}
+			\begin{itemize}
+				\item \textbf{Test creation:} Generate new tests
+				\item \textbf{Test input selection:} Select effective test input
+				\item \textbf{Test case selection:} Select an optimal subset of existing test cases (e.g., related to a code change)
+				\item \textbf{Test suite minimization:} Find test cases that can be ignored
+				\item \textbf{Test case prioritization:} Order test cases to reach goals earlier
+				\item \textbf{Infer test oracles:} Extract expected behavior
+				\item \dots
+			\end{itemize}
+		\end{definition}
+		\nextcolumn
+		\begin{example}{Search-based Testing and Genetic Algorithms}
+			\begin{itemize}
+				\item Optimize test cases / suites for some set of \textbf{goals}
+				\begin{itemize}
+					\item Code coverage criteria
+					\item Finding performance problems
+					\item Detecting security vulnerabilities
+					\item \dots
+				\end{itemize}
+				\item \textbf{Fitness functions} evaluate tests with respect to the goals
+				\item \textbf{Metaheuristics} guide the generation and selection of candidate tests
+				\item \textbf{Genetic algorithms} evolve a population of candidate tests through selection, mutation, and crossover
+			\end{itemize}
+		\end{example}
+	\end{fancycolumns}
+\end{frame}
+
+\begin{frame}{\insertsubsection{} -- Genetic Algorithms \mytitlesource{\href{https://doi.org/10.1007/s10664-021-10048-8}{Almulla \& Gay}}}
+	\begin{fancycolumns}
+		\begin{definition}{Genetic Algorithms \mysource{\href{doi.org/10.1109/ICSTW.2011.100}{McMinn}}}
+			\begin{itemize}
+				\item \textbf{Selection:} Find the best performing test suites for crossover
+				\item \textbf{Crossover:} Recombine elements of selected test suites to form new test suites 
+				\item \textbf{Mutation:} Change elements of the new test suites to diversify
+				\begin{itemize}
+					\item Add or remove test cases
+					\item Add or remove function calls in test cases
+					\item Change parameters within test cases
+				\end{itemize}
+			\end{itemize}
+		\end{definition}
+		\nextcolumn
+		\centering\pic[width=\columnwidth]{ml/genetic}
+	\end{fancycolumns}
+\end{frame}
+
+
+\begin{frame}{\insertsubsection{} -- Testing with LLMs
+		\mytitlesource{\href{https://doi.org/10.1109/TSE.2024.3368208}{Wang et al.}}}
+	\begin{fancycolumns}
+		\begin{definition}{LLMs for Software Testing}
+			\begin{itemize}
+				\item LLMs can support many steps of software testing
+				\item Research particularly focuses on test generation, bug analysis, debugging, and program repair
+			\end{itemize}
+		\end{definition}
+		\begin{definition}{Useful Capabilities}
+			\begin{itemize}
+				\item Interpretation of informal specifications and documentation
+				\begin{itemize}
+					\item To generate realistic input data
+					\item To infer test oracles
+				\end{itemize}
+				\item Reproduction of bugs from natural-language
+				\item Interpretation and explanation of bugs and test failures
+			\end{itemize}
+		\end{definition}
+		\nextcolumn
+		\begin{example}{Test Scenario Generation}
+			\noindent
+			\parbox[c]{0.08\linewidth}{\centering\Large\faUser}
+			\hfill
+			\parbox[c]{0.85\linewidth}{
+				\raggedright
+				\enquote{Students may register for courses if places
+					are available and they satisfy the prerequisites.}
+			}
+			
+			\medskip
+			
+			\noindent
+			\parbox[c]{0.08\linewidth}{\centering\Large\faRobot}
+			\hfill
+			\parbox[c]{0.85\linewidth}{
+				\raggedright
+				\textbullet\ Test1: Successful registration
+				
+				\textbullet\ Test2: Full course
+				
+				\textbullet\ Test3: Insufficient prerequisites
+			}
+		\end{example}
+		
+		\begin{example}{Bug Reproduction}
+			\noindent
+			\parbox[c]{0.08\linewidth}{\centering\Large\faUser}
+			\hfill
+			\parbox[c]{0.85\linewidth}{
+				\raggedright
+				\enquote{When I click the registration button twice,
+					I am registered twice for the same course.}
+			}
+			
+			\medskip
+			
+			\noindent
+			\parbox[c]{0.08\linewidth}{\centering\Large\faRobot}
+			\hfill
+			\parbox[c]{0.85\linewidth}{
+				\raggedright\small\ttfamily
+				register(student, course);\\
+				register(student, course);\\
+				assertEquals(1, countRegistrations());
+			}
+		\end{example}
+	\end{fancycolumns}
+\end{frame}
+
+
+
+
 \subsection{Maintenance}
 
