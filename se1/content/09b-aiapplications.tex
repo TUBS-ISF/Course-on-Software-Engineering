@@ -439,6 +439,144 @@
 \end{frame}
 
 
+% Notes for giving the lecture
+% Agents: 
+%	can be specialized to specific tasks
+%	LLMs as cognitive core
+%	can be distinguished in worker (execute assigned tasks)/service (reusable tasks e.g., validate data) /support (high-level monitoring, e.g., check data flow and success of agents)
+% Orchestration:
+%	orchestrate autonomous components
+%	focus on system-level objective
+%	prevent duplicate work, inconsistencies,
+%	convert objectives to structured execution plan
+%	Planning and policy
+%		Planning = tasks and their order
+%		Policy = non-functional constraints
+%	Runtime & Resources
+%		Phase transition (init -> execution -> validation -> completion)
+%		dependencies between workflows
+%		synchronization/checkpoints
+%		task prioritization
+%		resource allocation
+%	State \& knowledge management
+%		data bus / knowledge sharing
+%		State = operational information
+%		Knowledge = context/domain information
+%	Quality & Operations
+%		evaluate information on quality operations computed by support/service agents
+%		aggregate results and check conformance
+%		sanitize data and filter inconsistencies/violations from workflow
+%	Observability tools
+%		further tools for quality assurance
+% MCP
+%	standard communication interface between agents and external systems (e.g., tools)
+%	client (agents) server (tools) design
+% A2A
+%	communication between agents
+%	delegate subtasks
+%	share diagnostic information
+% 	resolve low-level interdependencies
+% Audits traceability
+%	check of system behavior
+% Guard rails
+%	Verify inputs and outputs
+\begin{frame}{Multi Agent Systems \mytitlesource{\href{https://arxiv.org/pdf/2601.13671}{Adimulam et al.}}}
+	% Tikzpicture is an AI-redo of Figure 6 in the referenced work of Adimulam et al.(GPT6-Luna)
+	\centering
+	\definecolor{masNavy}{HTML}{17324D}
+	\definecolor{masBlue}{HTML}{3478C9}
+	\definecolor{masTeal}{HTML}{168C85}
+	\definecolor{masPale}{HTML}{F3F7FB}
+	\definecolor{masLine}{HTML}{8191A3}
+	\begin{tikzpicture}[
+			x=0.88cm,y=0.43cm,
+			every node/.style={font=\sffamily\scriptsize},
+			panel/.style={rounded corners=4pt,line width=0.8pt},
+			flow/.style={draw=masLine,line width=0.8pt,-{Stealth[length=1.7mm]}},
+			bidirectional/.style={draw=masLine,line width=0.8pt,{Stealth[length=1.5mm]}-{Stealth[length=1.5mm]}},
+			card/.style={rounded corners=4pt,fill=masBlue,draw=masBlue},
+			agent/.style={rounded corners=5pt,fill=masNavy,draw=masNavy},
+			smalllabel/.style={text=white,align=center,font=\sffamily\scriptsize\bfseries},
+			]
+		\path[fill=white,rounded corners=4pt] (0,0.15) rectangle (15.5,15.5);
+		\node[font=\sffamily\small\bfseries,text=masNavy] at (7.75,15.15) {MULTI-AGENT SYSTEM ARCHITECTURE};
+
+		\path[fill=masPale] (0,11.35) rectangle (15.5,14.55);
+		\path[fill=masNavy,rounded corners=4pt] (0,13.82) rectangle (15.5,14.55);
+		\draw[panel,draw=masBlue] (0,11.35) rectangle (15.5,14.55);
+		\node[smalllabel] at (7.75,14.18) {ORCHESTRATION LAYER};
+
+		\foreach \x/\w/\itemtext in {
+				0.35/2.1/{Planning \&\\policies},
+				3.25/2.2/{Runtime \&\\Resources},
+				6.2/2.4/{State \&\\Knowledge Mgmt},
+				9.45/2.1/{Quality \&\\Operations},
+				12.45/2.2/{Observability\\Tools}
+			} {
+			\path[card] (\x,12.05) rectangle ++(\w,1.3);
+			\node[smalllabel,text width=\w*0.88cm] at (\x+\w/2,12.7) {\itemtext};
+		}
+
+		\path[fill=masPale] (0,1.9) rectangle (9.5,10.85);
+		\draw[panel,draw=masBlue] (0,1.9) rectangle (9.5,10.85);
+		\path[fill=masNavy,rounded corners=4pt] (0,1.9) rectangle (9.5,2.65);
+		\node[font=\sffamily\scriptsize\bfseries,text=white] at (4.75,2.28) {Agent Studio};
+
+		\path[agent] (0.35,7.35) rectangle (3.4,9.7);
+		\node[smalllabel] at (1.875,9.18) {Agent 1};
+		\path[fill=white,rounded corners=4pt] (1.05,7.85) rectangle (2.7,8.55);
+		\node[font=\sffamily\tiny\bfseries,text=masNavy] at (1.875,8.2) {\faRobot\ Worker};
+
+		\path[agent] (3.15,5.05) rectangle (6.2,7.4);
+		\node[smalllabel] at (4.675,6.88) {Agent 2};
+		\path[fill=white,rounded corners=4pt] (3.85,5.55) rectangle (5.5,6.25);
+		\node[font=\sffamily\tiny\bfseries,text=masNavy] at (4.675,5.9) {\faRobot\ Service};
+
+		\path[agent] (6.0,2.95) rectangle (9.1,5.3);
+		\node[smalllabel] at (7.55,4.78) {Agent 3};
+		\path[fill=white,rounded corners=4pt] (6.7,3.45) rectangle (8.4,4.15);
+		\node[font=\sffamily\tiny\bfseries,text=masNavy] at (7.55,3.8) {\faRobot\ Support};
+
+		\draw[bidirectional] (1.4,12.05) -- (1.4,9.7);
+		\draw[bidirectional] (4.35,12.05) -- (4.35,7.4);
+		\draw[bidirectional] (7.4,12.05) -- (7.4,5.3);
+
+		\draw[bidirectional] (3.0,7.5) -- (4.0,7.05);
+		\node[font=\sffamily\scriptsize\bfseries,text=masBlue] at (3.75,7.78) {A2A};
+		\draw[bidirectional] (5.85,5.15) -- (6.85,4.7);
+		\node[font=\sffamily\scriptsize\bfseries,text=masBlue] at (6.6,5.45) {A2A};
+		\draw[flow] (0.35,7.6) .. controls (-0.05,4.0) and (4.5,2.25) .. (7.55,2.95);
+
+		\path[fill=masPale] (11.0,7.75) rectangle (15.5,10.85);
+		\draw[panel,draw=masBlue,densely dotted] (11.0,7.75) rectangle (15.5,10.85);
+		\path[fill=masBlue,rounded corners=4pt] (11.0,10.15) rectangle (15.5,10.85);
+		\node[smalllabel] at (13.25,10.5) {Toolkit};
+		\path[fill=masTeal,rounded corners=4pt] (11.5,8.45) rectangle (13.15,9.25);
+		\node[smalllabel] at (12.325,8.85) {Tool};
+		\path[fill=masTeal,rounded corners=4pt] (13.65,8.45) rectangle (15.3,9.25);
+		\node[smalllabel] at (14.475,8.85) {Tool};
+
+		\path[fill=masNavy,rounded corners=5pt] (11.0,4.55) rectangle (15.5,7.25);
+		\node[font=\sffamily\scriptsize\bfseries,text=white,align=center] at (13.25,5.9) {Shared\\Memory \&\\Database};
+
+		\path[fill=masBlue,rounded corners=5pt] (11.0,1.95) rectangle (15.5,4.05);
+		\node[font=\sffamily\scriptsize\bfseries,text=white] at (13.25,3.0) {External API's};
+
+		\foreach \y/\label in {9.25/Toolkit,5.9/Memory,2.9/APIs} {
+			\draw[bidirectional] (9.85,\y-0.35) -- (10.75,\y-0.35);
+			\node[font=\sffamily\scriptsize\bfseries,text=masBlue,fill=white,inner sep=1pt] at (10.3,\y) {MCP};
+		}
+
+		\draw[flow] (1.65,1.9) -- (1.65,1.55);
+		\path[fill=masBlue,rounded corners=5pt] (0,0.2) rectangle (3.4,1.55);
+		\node[smalllabel,align=center] at (1.7,0.88) {Audits\\Traceability};
+		\draw[flow] (5.5,1.9) -- (5.5,1.55);
+		\path[fill=masBlue,rounded corners=5pt] (4.0,0.2) rectangle (7.2,1.55);
+		\node[smalllabel] at (5.6,0.88) {Guard Rails};
+	\end{tikzpicture}
+\end{frame}
+
+
 \subsection{Testing}
 
 \begin{frame}{\insertsubsection{} \mytitlesource{\href{https://www.springerprofessional.de/en/optimising-the-software-development-process-with-artificial-inte/25823490}{Romero et al.}}}
