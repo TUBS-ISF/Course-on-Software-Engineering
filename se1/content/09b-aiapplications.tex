@@ -1,25 +1,26 @@
+\subsection{Disclaimer on Limitations}
+
+\begin{frame}
+	\frametitle{\insertsubsection{}}
+	
+	\begin{note}{Limited Scope}
+		The list of applications and capabilities is far from exhaustive.
+	\end{note}
+	
+	\begin{note}{Research View}
+		The list and observations are based on scientific studies which may not always reflect current industry practices.
+	\end{note}
+	
+	
+\end{frame}
+
+
 \begin{frame}[10]{Recap: Process Models}
 	\begin{fancycolumns}[widths={45}]
 		\diagramWaterfallModel
 		\nextcolumn
 		\diagramVModel
 	\end{fancycolumns}
-\end{frame}
-
-\subsection{Disclaimer on Limitations}
-
-\begin{frame}
-	\frametitle{\insertsubsection{}}
-
-	\begin{note}{Limited Scope}
-		The list of applications and capabilities is far from exhaustive.
-	\end{note}
-
-	\begin{note}{Research View}
-		The list and observations are based on scientific studies which may not always reflect current industry practices.
-	\end{note}
-	
-
 \end{frame}
 
 \subsection{AI for Requirements Engineering}
@@ -267,7 +268,7 @@
 				\begin{itemize}
 					\item Natural language processing for deriving responsibilities of components
 					\item Graph analysis and clustering for automatic microservice decomposition
-					\item Supervised learning for capturing architectural preferences of decision makers
+%					\item Supervised learning for capturing architectural preferences of decision makers
 				\end{itemize}
 			\end{itemize}
 		\end{definition}
@@ -331,38 +332,38 @@
 	\end{example}
 \end{frame}
 
-\begin{frame}{\insertsubsection{} -- Human--AI Collaborative Architecting
-		\mytitlesource{\href{https://dl.acm.org/doi/10.1145/3828546}{Bucaioni et al.}}}
-	\begin{fancycolumns}
-		\begin{definition}{AI as Chief Analyst}
-			\begin{center}
-				{\Huge\faRobot}\\[0.5em]
-				\textbf{What and how?}
-			\end{center}
-			\begin{itemize}
-				\item Process architectural information
-				\item Provide data-driven evidence
-				\item Explore alternative design solutions
-				\item Simulate alternative scenarios
-				\item Assess risks and trade-offs
-			\end{itemize}
-		\end{definition}
-		\nextcolumn
-		\begin{definition}{Human as Chief Strategist}
-			\begin{center}
-				{\Huge\faUser}\\[0.5em]
-				\textbf{Why?}
-			\end{center}
-			\begin{itemize}
-				\item Incorporate domain expertise
-				\item Consider business objectives
-				\item Account for organizational context
-				\item Prioritize long-term goals
-				\item Make and justify design decisions
-			\end{itemize}
-		\end{definition}
-	\end{fancycolumns}
-\end{frame}
+%\begin{frame}{\insertsubsection{} -- Human--AI Collaborative Architecting
+%		\mytitlesource{\href{https://dl.acm.org/doi/10.1145/3828546}{Bucaioni et al.}}}
+%	\begin{fancycolumns}
+%		\begin{definition}{AI as Chief Analyst}
+%			\begin{center}
+%				{\Huge\faRobot}\\[0.5em]
+%				\textbf{What and how?}
+%			\end{center}
+%			\begin{itemize}
+%				\item Process architectural information
+%				\item Provide data-driven evidence
+%				\item Explore alternative design solutions
+%				\item Simulate alternative scenarios
+%				\item Assess risks and trade-offs
+%			\end{itemize}
+%		\end{definition}
+%		\nextcolumn
+%		\begin{definition}{Human as Chief Strategist}
+%			\begin{center}
+%				{\Huge\faUser}\\[0.5em]
+%				\textbf{Why?}
+%			\end{center}
+%			\begin{itemize}
+%				\item Incorporate domain expertise
+%				\item Consider business objectives
+%				\item Account for organizational context
+%				\item Prioritize long-term goals
+%				\item Make and justify design decisions
+%			\end{itemize}
+%		\end{definition}
+%	\end{fancycolumns}
+%\end{frame}
 
 
 \subsection{Realizing Requirements -- Code Generation}
@@ -701,7 +702,38 @@
 	\end{fancycolumns}
 \end{frame}
 
-
+\begin{frame}{\insertsubsection{} -- AI for Software Maintenance}
+	\begin{definition}{Artificial Intelligence for IT Operations (AIOps)
+			\mysource{\href{https://doi.org/10.1145/3483424}{Notaro et al.}}}
+		\begin{itemize}
+			\item AI-assisted operation and maintenance of deployed software systems
+			\item Ensure reliability and availability
+			\item Usage of operational data
+		\end{itemize}
+	\end{definition}
+	\begin{fancycolumns}
+		\begin{definition}{Classical AI for AIOps
+				\mysource{\href{https://doi.org/10.1145/3483424}{Notaro et al.}}}
+			\begin{itemize}
+				\item Prediction of future failures
+				\item Detection of anomalous system behavior
+				\item Localization and classification of faults
+				\item Recommendation of recovery actions
+			\end{itemize}
+		\end{definition}
+		\nextcolumn
+		\begin{definition}{AIOps with LLMs
+				\mysource{\href{https://doi.org/10.1145/3746635}{Zhang et al.}}}
+			\begin{itemize}
+				\item Analysis of natural-language incident reports
+				\item Generation of explanations for failures
+				\item Assist operations personnel by answering system-related questions
+				\item Automatically mitigate and resolve issues
+				\item \dots
+			\end{itemize}
+		\end{definition}
+	\end{fancycolumns}
+\end{frame}
 
 
 \subsection{Maintenance}
