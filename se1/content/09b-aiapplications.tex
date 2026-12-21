@@ -236,11 +236,6 @@
 		\nextcolumn
 		\begin{note}{Limitations}
 			\begin{itemize}
-				\item Reliability 
-				\begin{itemize}
-					\item LLMs can have hallucinations
-					\item Results have limited reproducibility and interpretability
-				\end{itemize}
 				\item Tacit knowledge (unexpressed relevant information)
 				\begin{itemize}
 					\item LLMs often generate factual inaccuracies on topics covering tacit knowledge
@@ -249,6 +244,11 @@
 				\begin{itemize}
 					\item AI cannot replicate interpersonal skills and relationship-building
 					\item Unsuitable when clients are uncertain about their needs
+				\end{itemize}
+				\item Reliability 
+				\begin{itemize}
+					\item LLMs can have hallucinations
+					\item Results have limited reproducibility and interpretability
 				\end{itemize}
 			\end{itemize}
 		\end{note}
@@ -631,12 +631,12 @@
 
 
 \begin{frame}{\insertsubsection{} -- Testing with LLMs
-		\mytitlesource{\href{https://doi.org/10.1109/TSE.2024.3368208}{Wang et al.}}}
+		\mytitlesource{\href{https://doi.org/10.1109/TSE.2024.3368208}{Wang et al.}}  \mytitlesource{\href{https://dl.acm.org/doi/10.1145/3796507}{Liu et al.}}}
 	\begin{fancycolumns}
 		\begin{definition}{LLMs for Software Testing}
 			\begin{itemize}
 				\item LLMs can support many steps of software testing
-				\item Research particularly focuses on test generation, bug analysis, debugging, and program repair
+				\item Agents can use tests independently for self-correction
 			\end{itemize}
 		\end{definition}
 		\begin{definition}{Useful Capabilities}
